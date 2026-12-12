@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>برچسب اصالت بسته | ابزار کارخانه</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* Factory tool: one print run of authenticity labels. Not linked from the site and not indexed. */
+:root{--bg:#121110;--card:#1b1a18;--ink:#eeeae3;--ink2:#bdb6aa;--mute:#8c857a;--line:rgba(238,234,227,.12);--accent:#e8b100;
+  --body:"Vazirmatn",Tahoma,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:var(--ink2);margin:0 0 22px;max-width:80ch}
+.panel{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label small{font-weight:400;color:var(--mute);font-size:12px}
+input,select{font:inherit;background:#0f0e0d;color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--accent);padding:9px 10px}
+input.m{font-family:var(--mono);direction:ltr;text-align:left}
+.row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:inherit;font-weight:700;padding:11px 20px;border:1px solid rgba(238,234,227,.3);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+button.pri{background:var(--accent);border-color:var(--accent);color:#141210}
+button:disabled{opacity:.4;cursor:default}
+.msg{color:var(--ink2);font-size:14px}.msg.err{color:#f08a7c}
+.warn{margin:18px 0 0;padding:14px 16px;border:1px solid rgba(232,177,0,.45);background:rgba(232,177,0,.06);font-size:14px;color:var(--ink2)}
+.warn b{color:var(--accent)}
+.steps{margin:18px 0 0;padding:0 18px 0 0;color:var(--ink2);font-size:14px}
+.sheetwrap{margin-top:26px;overflow:auto;background:#2a2825;padding:20px;border:1px solid var(--line)}
+/* A4 label sheet: 3 x 8 labels of 70 x 37 mm, the common office label stock */
+.sheet{width:210mm;min-height:297mm;margin:0 auto 20px;background:#fff;padding:7.5mm 0;display:grid;grid-template-columns:repeat(3,70mm);grid-auto-rows:37mm;align-content:start;color:#1f1e1c}
+.lab{position:relative;display:grid;grid-template-columns:24mm 1fr;gap:2.5mm;align-items:center;padding:2.5mm 3mm;border:.2mm dashed #ccc;overflow:hidden}
+.lab .qr svg{width:24mm;height:24mm;display:block}
+.lab .t{display:grid;gap:.6mm;min-width:0}
+.lab .br{display:flex;align-items:center;gap:1.5mm;font-size:6.6pt;font-weight:800;border-bottom:.3mm solid #1f1e1c;padding-bottom:.8mm}
+.lab .br img{height:4mm}
+.lab .pn{font-size:7.6pt;font-weight:800;line-height:1.25}
+.lab .cd{font:600 7.6pt var(--mono);direction:ltr;text-align:right;letter-spacing:0;white-space:nowrap;background:#f3efe6;padding:.6mm 1mm}
+.lab .meta{font:500 5.6pt var(--mono);direction:ltr;text-align:right;color:#55504a;line-height:1.35}
+.lab .how{font-size:5.8pt;color:#55504a;line-height:1.35}
+.lab .how b{color:#1f1e1c}
+.lab .am{position:absolute;inset-inline-start:0;top:0;bottom:0;width:1.2mm;background:#e8b100}
+@media (max-width:860px){.panel{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .wrap > :not(.sheetwrap){display:none!important}
+  .wrap{padding:0;max-width:none}
+  .sheetwrap{margin:0;padding:0;background:none;border:0;overflow:visible}
+  .sheet{margin:0;page-break-after:always;break-after:page}
+  .lab{border-color:transparent}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>برچسب اصالت بسته</h1>
+  <p class="sub">برای هر سری تولید: هر کارتن یک برچسب با کد یکتا و QR. مشتری با اسکن QR در صفحهٔ «اصالت کالا» می‌بیند بسته اصل است و این کد چند بار بررسی شده.</p>
+
+  <form class="panel" id="f" autocomplete="off">
+    <label>محصول<select id="pr"></select></label>
+    <label>سری تولید<input id="bt" class="m" required pattern="[A-Za-z0-9\-]{3,24}"><small>یکتا؛ مثلاً 1405-08-A</small></label>
+    <label>شمارهٔ ذوب<input id="ht" class="m" required placeholder="H-1405-08-03"></label>
+    <label>تاریخ تولید<input id="dt" required placeholder="۱۴۰۵/۰۸/۲۰"></label>
+    <label>تعداد قطعه در هر کارتن<input id="pc" type="number" min="1" max="500" value="25" class="m"></label>
+    <label>تعداد برچسب (کارتن)<input id="n" type="number" min="1" max="2400" value="24" class="m"><small>هر برگ A4 بیست‌وچهار برچسب ۷۰×۳۷ میلی‌متر</small></label>
+    <label style="grid-column:1/-1">نشانی سایت<input id="site" class="m" required placeholder="https://دامنهٔ-سایت" dir="ltr"><small>همان دامنه‌ای که سایت روی آن است؛ QR به صفحهٔ اصالت همین نشانی می‌رود.</small></label>
+    <div class="row">
+      <button class="pri" type="submit">ساخت کدها و برچسب‌ها</button>
+      <button type="button" id="print" disabled>چاپ برچسب‌ها</button>
+      <button type="button" id="dlReg" disabled>دانلود فایل ثبت کدها برای سایت</button>
+      <button type="button" id="dlCsv" disabled>دانلود فهرست کدها (محرمانه)</button>
+      <span class="msg" id="msg"></span>
+    </div>
+  </form>
+
+  <div class="warn"><b>محرمانه:</b> کدهای خام فقط روی برچسب‌ها و در فهرست محرمانهٔ کارخانه بمانند. فایل «ثبت کدها» فقط اثر رمزنگاری‌شدهٔ کدها را دارد و روی سایت گذاشته می‌شود؛ فهرست کدها (CSV) را هرگز روی سایت یا در پیام‌رسان نگذارید.</div>
+  <ol class="steps">
+    <li>کدها را بسازید و برچسب‌ها را روی برگ برچسب ۷۰×۳۷ چاپ کنید.</li>
+    <li>«فایل ثبت کدها» را دانلود کنید و به جای <span style="font-family:var(--mono)">verify-codes.json</span> در پوشهٔ سایت بگذارید. تا این کار نشود، کدهای این سری در سایت شناخته نمی‌شوند.</li>
+    <li>یکی از برچسب‌ها را با گوشی اسکن کنید تا مطمئن شوید «این بسته اصل است» نمایش داده می‌شود.</li>
+  </ol>
+
+  <div class="sheetwrap" id="out" hidden></div>
+</div>
+<script src="../_lib/qrcode/qrcode.js"></script>
+<script src="../js/kgc-code.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const P = [['foolad', 'بست چهارپیچ ثابت «فولاد بست»', 'KGC-04B'], ['coubler', 'بست چهارپیچ ثابت', 'KGC-04C'], ['swivel', 'بست چهارپیچ گردان', 'KGC-04S'],
+    ['hinge', 'بست دو پیچ', 'KGC-HL'], ['h', 'بست آهنگیر (H)', 'KGC-BR'], ['pin', 'مغزی لوله', 'KGC-JP'], ['sleeve', 'اتصال رابط', 'KGC-SL'], ['base', 'کفشک داربست', 'KGC-BP']];
+  $('pr').innerHTML = P.map(([id, n, c]) => `<option value="${id}">${n} · ${c}</option>`).join('');
+  const LOCAL = /^https?:\/\/(localhost|127\.|\[::1\])/;   // labels must never point at a test server
+  $('site').value = LOCAL.test(location.origin) ? '' : location.origin;
+  $('bt').value = '1405-' + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + KGC.make().slice(0, 2);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
+  let REG = null, RUN = null;
+
+  const save = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  const qr = text => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize: 2, margin: 0, scalable: true}); };
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const siteIn = $('site').value.trim();
+    if (!/^https:\/\/[^\s/]+\.[^\s/]+/.test(siteIn) || LOCAL.test(siteIn)) return msg('نشانی واقعی سایت را با https:// بنویسید (نه localhost)؛ QR هر برچسب به همین نشانی می‌رود.', true);
+    msg('در حال ساخت…');
+    try {
+      REG = await fetch('../verify-codes.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null);
+    } catch (err) { REG = null; }
+    if (REG && REG.v !== KGC.version) { if (!confirm('فایل ثبت کدهای روی سایت قالب قدیمی دارد و کدهایش با این نسخه بررسی نمی‌شوند. فایل تازه ساخته شود؟ (کدهای قدیمی از فهرست حذف می‌شوند)')) return msg('لغو شد.', true); REG = null; }
+    if (!REG) { const s = crypto.getRandomValues(new Uint8Array(16)); REG = {v: KGC.version, salt: Array.from(s, b => b.toString(16).padStart(2, '0')).join(''), batches: {}, codes: {}}; }
+    const batch = $('bt').value.trim().toUpperCase();
+    if (REG.batches[batch]) return msg('این شمارهٔ سری قبلاً ثبت شده؛ شمارهٔ دیگری بدهید.', true);
+    const [pid, pname, pcode] = P.find(p => p[0] === $('pr').value), n = Math.max(1, Math.min(2400, +$('n').value || 0));
+    const site = siteIn.replace(/\/+$/, '');
+    const b = {product: pid, name: pname, code: pcode, heat: $('ht').value.trim(), date: $('dt').value.trim(), pcs: +$('pc').value || 1};
+    const codes = new Set(); while (codes.size < n) codes.add(KGC.make());
+    const list = [...codes];
+    let k = 0;
+    for (const c of list) { if (++k % 50 === 0) { msg(`در حال ثبت کدها… ${k.toLocaleString('fa-IR')} از ${list.length.toLocaleString('fa-IR')}`); await new Promise(r => setTimeout(r)); }
+      const h = await KGC.hash(REG.salt, c); if (REG.codes[h]) return msg('برخورد نادر کدها؛ دوباره بسازید.', true); REG.codes[h] = batch; }
+    REG.batches[batch] = b;
+    RUN = {batch, b, list, site};
+    // the sheets
+    let html = '';
+    for (let i = 0; i < list.length; i += 24) {
+      html += '<section class="sheet">' + list.slice(i, i + 24).map(c => { const p = KGC.pretty(c), url = `${site}/verify.html?c=${p}`;
+        return `<div class="lab"><span class="am"></span><div class="qr">${qr(url)}</div><div class="t">
+          <div class="br"><img src="../img/kia-ink.png" alt="">نشکن ریزان کیا گستر</div>
+          <div class="pn">${esc(pname)}</div>
+          <div class="cd">${p}</div>
+          <div class="meta">${esc(pcode)} · ${esc(batch)} · ${esc(b.heat)}<br>${esc(b.pcs)} pcs · ${esc(b.date)}</div>
+          <div class="how"><b>اصالت این بسته:</b> QR را اسکن کنید یا کد را در ${esc(site.replace(/^https?:\/\//, ''))}/verify وارد کنید.</div>
+        </div></div>`; }).join('') + '</section>';
+    }
+    $('out').innerHTML = html; $('out').hidden = false;
+    ['print', 'dlReg', 'dlCsv'].forEach(id => $(id).disabled = false);
+    msg(`${list.length.toLocaleString('fa-IR')} کد برای سری ${batch} ساخته شد. اول فایل ثبت کدها را دانلود و روی سایت بگذارید.`);
+  });
+  $('print').onclick = () => print();
+  $('dlReg').onclick = () => REG && save('verify-codes.json', JSON.stringify(REG, null, 1), 'application/json');
+  $('dlCsv').onclick = () => RUN && save(`codes-${RUN.batch}.csv`, '﻿code,batch,product,heat,date,pcs,link\n' + RUN.list.map(c => [KGC.pretty(c), RUN.batch, RUN.b.code, RUN.b.heat, RUN.b.date, RUN.b.pcs, `${RUN.site}/verify.html?c=${KGC.pretty(c)}`].join(',')).join('\n'), 'text/csv');
+})();
+</script>
+</body>
+</html>

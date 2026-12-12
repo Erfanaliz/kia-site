@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /docs.html?edit
+Disallow: /tools/
+Disallow: /_up/

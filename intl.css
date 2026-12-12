@@ -1,0 +1,90 @@
+:where(img){width:auto;height:auto}
+:root{--bg:#E3DED5;--card:#FAF8F4;--ink:#1F1E1C;--ink2:#55504a;--amb:#E8B100;--amb2:#946C00;--line:rgba(31,30,28,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(227,222,213,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:64px}
+header img{height:34px}
+header nav{display:flex;gap:18px;margin-inline-start:auto;font-size:14px}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--amb2)}
+.lang{display:flex;gap:4px;font-size:13px}
+.lang a{text-decoration:none;border:1px solid var(--line);padding:3px 9px}
+.lang a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amb2);font-weight:700}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.05;margin:14px 0 18px;font-weight:800;max-width:15ch}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:10px 0 14px;font-weight:800}
+.lead{font-size:19px;color:var(--ink2);max-width:60ch;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;padding:12px 22px;font-weight:700;font-size:15px;border:1px solid var(--ink)}
+.btn.pri{background:var(--amb);border-color:var(--amb)}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.grid article{background:var(--card);padding:18px 18px 22px;display:flex;flex-direction:column}
+.grid article.feat{grid-column:span 2;grid-row:span 2}
+.grid img{width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(ellipse at 50% 55%,#f2efe9,#e3ded5 75%)}
+.grid h3{margin:14px 0 2px;font-size:18px}
+.grid .c{font:13px 'IBM Plex Mono',monospace;color:var(--amb2)}
+.grid p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.grid .m{margin-top:auto;padding-top:12px;font:12px 'IBM Plex Mono',monospace;color:var(--ink2);direction:ltr;text-align:start}
+.grid a.s{font-size:13px;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{font-weight:700}
+.facts span{color:var(--ink2);text-align:end}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.reel figure{margin:0;border:1px solid var(--ink);background:var(--ink)}
+.reel video{display:block;width:100%;aspect-ratio:9/14;object-fit:cover}
+.reel figcaption{background:var(--bg);padding:8px 10px;font-size:13px;border-top:1px solid var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.apps div{background:var(--card);padding:22px}
+.apps b{display:block;font-size:17px;margin-bottom:6px}
+.apps p{margin:0;font-size:14px;color:var(--ink2)}
+.contact{background:var(--ink);color:#fff;border:0}
+.contact .k{color:var(--amb)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3a3834;margin-top:32px}
+.tiles a{background:var(--ink);padding:18px;text-decoration:none}
+.tiles small{display:block;color:#aaa49a;font-size:12px}
+.tiles b{direction:ltr;display:block;font-size:17px;margin-top:4px;text-align:start}
+.contact .btn{border-color:#fff}
+footer{padding:26px 0;font-size:13px;color:var(--ink2)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr;gap:32px}.apps,.tiles{grid-template-columns:1fr 1fr}header nav{display:none}}
+@media (max-width:560px){.wrap{padding:0 16px}.grid article.feat{grid-column:span 2;grid-row:auto}.apps,.tiles{grid-template-columns:1fr}.reel{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto}section{padding:64px 0}.hero{padding:64px 0 48px}}
+
+/* graphite: dark premium, as site.css */
+:root{--bg:#121110;--card:#1b1a18;--ink:#eeeae3;--ink2:#bdb6aa;--amb2:#e3b23a;--line:rgba(238,234,227,.10);color-scheme:dark}
+body{background:radial-gradient(ellipse 70% 40% at 50% 0%,#1d1b18,#121110 70%) no-repeat,#121110}
+header{background:rgba(14,13,12,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header nav a:hover{color:var(--amb)}
+.lang a[aria-current]{background:var(--amb);color:#141210;border-color:var(--amb)}
+.btn{border-color:rgba(238,234,227,.3)}
+.btn.pri{color:#141210}
+.grid img{background:radial-gradient(ellipse 55% 50% at 50% 38%,rgba(255,226,170,.28),rgba(255,226,170,0) 68%),linear-gradient(180deg,#3a3631 0%,#25221f 62%,#1c1a18 63%,#151412 100%);
+  filter:drop-shadow(0 0 0 transparent) brightness(1.1)}
+.facts{border-top-color:rgba(238,234,227,.2)}
+.reel figure{border-color:var(--line);background:#000}
+.reel figcaption{background:var(--card);color:var(--ink2);border-top-color:var(--line)}
+.contact{background:#0d0c0b;color:var(--ink);border-top:1px solid rgba(232,177,0,.5)}
+.tiles{background:var(--line)}
+.tiles a{background:#161513}
+.contact .btn{border-color:rgba(238,234,227,.4)}
+footer{background:#0d0c0b;color:var(--ink2)}
+
+/* product names link to the product pages; roomier tap targets in the header */
+#products h3 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(232,177,0,.45)}
+#products h3 a:hover{color:var(--amb)}
+header nav a{display:inline-block;padding:8px 4px}
+
+/* products: every card the same size, like the Persian grid (no enlarged flagship, same 4:3 studio frame) */
+.grid article.feat{grid-column:auto;grid-row:auto}
+.grid img{aspect-ratio:4/3;height:auto;object-fit:contain;padding:8% 14%;box-sizing:border-box}
+.grid article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:560px){.grid article.feat{grid-column:auto}}
+
+/* joint pin photo is portrait: turn it to lie horizontal like the other parts */
+.grid article{overflow:hidden}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ماشین‌حساب تعداد بست داربست | نشکن ریزان کیا گستر</title>
+<meta name="description" content="طول و ارتفاع داربست را بدهید و تعداد تقریبی هر بست و اتصال را بگیرید؛ فهرست را با یک دکمه برای استعلام قیمت بفرستید.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نشکن ریزان کیا گستر">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="ماشین‌حساب تعداد بست داربست | نشکن ریزان کیا گستر">
+<meta property="og:description" content="طول و ارتفاع داربست را بدهید و تعداد تقریبی هر بست و اتصال را بگیرید؛ فهرست را با یک دکمه برای استعلام قیمت بفرستید.">
+<meta property="og:image" content="img/scene-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="img/logo-kia.png">
+<link rel="preload" href="fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>body.page .sheet{opacity:1!important;visibility:visible!important}body.page main{padding-top:84px}</style>
+</head>
+<body class="page sheets">
+<header class="top">
+  <a class="brand" href="index.html" aria-label="نشکن ریزان کیا گستر، صفحهٔ اصلی"><img width="480" height="310" src="img/logo-kia.png" alt="KIA"><span><b>نشکن ریزان کیا گستر</b><small>NASHKAN RIZAN KIA GOSTAR</small></span></a>
+  <button class="burger" type="button" aria-label="منو" aria-expanded="false" onclick="const t=this.parentNode;t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button>
+  <nav class="menu" aria-label="منوی اصلی">
+    <a href="products.html">محصولات</a>
+    <a href="docs.html">مدارک</a>
+    <a href="articles.html">مقالات</a>
+    <a href="calc.html" aria-current="page">ماشین‌حساب</a>
+    <a href="verify.html">اصالت کالا</a>
+    <a href="about.html">درباره ما</a>
+    <a href="#contact">تماس</a>
+    <span class="lng"><a href="en.html" hreflang="en" lang="en">EN</a><a href="ar.html" hreflang="ar" lang="ar">ع</a></span>
+    <a class="cta" href="downloads.html">مرکز دانلود</a>
+  </nav>
+</header>
+<main>
+  <section class="sheet solid" id="calc" data-sec="۰۱" data-sec-t="برآورد سفارش" data-sec-c="ORDER ESTIMATE">
+    <div class="head">
+      <div class="k">ماشین‌حساب سفارش</div>
+      <h1>ابعاد داربست را بدهید، فهرست بست‌ها را بگیرید</h1>
+      <p>برای داربست نمای لوله و بست، طول و ارتفاع را وارد کنید تا تعداد تقریبی هر قطعه را ببینید و همین فهرست را با یک دکمه برای استعلام قیمت بفرستید.</p>
+    </div>
+    <div class="calc">
+      <form id="cf" class="calc-in">
+        <label>طول داربست <span><input id="cL" type="number" min="2" max="2000" value="30" inputmode="numeric"> متر</span></label>
+        <label>ارتفاع داربست <span><input id="cH" type="number" min="2" max="200" value="20" inputmode="numeric"> متر</span></label>
+        <label>تعداد ردیف پایه <span><select id="cR"><option value="2" selected>دو ردیفه (معمول)</option><option value="1">یک ردیفه</option></select></span></label>
+        <label class="chk"><input id="cB" type="checkbox" checked> مهاربند عرضی در خط‌های پایهٔ یک‌درمیان (داربست دوردیفه)</label>
+        <label class="chk"><input id="cT" type="checkbox"> مهار به سازهٔ فولادی (بست آهنگیر)</label>
+        <label class="chk"><input id="cS" type="checkbox" checked> ۵٪ قطعهٔ اضافه برای جایگزینی</label>
+        <p class="calc-warn" id="cWarn" role="status" hidden></p>
+        <p class="calc-note">فرض‌ها: دهانهٔ ۲ متر، ارتفاع طبقهٔ داربست ۲ متر، لولهٔ ۶ متری؛ پایه‌ها ۱ متر بالاتر از سکوی آخر برای نرده؛ دو ردیف نردهٔ حفاظتی در سکوی بالا؛ بادبند نما در هر ۵ دهانه؛ مهار هر ۴ متر در طول و ارتفاع، هر مهار با ۲ بست آهنگیر و بست‌های ثابتِ اتصال لولهٔ مهار به داربست. عددها تخمینی‌اند؛ طرح نهایی داربست را مهندس ایمنی تأیید کند.</p>
+      </form>
+      <div class="calc-out">
+        <table class="spec" id="ct"><tbody></tbody></table>
+        <div class="calc-sum"><span>جمع اقلام</span><b id="cSum">—</b></div>
+        <div class="btns"><a class="btn pri" id="cWa" href="#" target="_blank" rel="noopener">ارسال فهرست در واتس‌اپ</a><a class="btn sec" id="cCopy" href="#">کپی فهرست</a><a class="btn sec" href="tel:+982156232898">تماس</a></div>
+      </div>
+    </div>
+  </section>
+  <footer class="sheet" id="contact" data-stop data-sec="۰۲" data-sec-t="تماس" data-sec-c="SALES · ORDERS">
+    <div class="contact">
+      <div>
+        <img loading="lazy" decoding="async" width="480" height="310" class="logo" src="img/logo-kia.png" alt="KIA">
+        <h2>نشکن ریزان کیا گستر</h2>
+        <p class="tagline">ما می‌ریزیم، تا چیزی فرو نریزد.</p>
+        <p>برای قیمت، موجودی و سفارش عمده تماس بگیرید. نوع قطعه، تعداد و رنگ را بگویید تا پیش‌فاکتور بفرستیم.</p>
+        <div class="btns"><a class="btn pri" href="tel:+982156232898">تماس با کارخانه</a><a class="btn sec" href="catalog-1405-lite.pdf" download>دانلود کاتالوگ</a></div>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="tel:+982156232898"><small>تلفن کارخانه</small><b>021-56232898</b></a>
+        <a class="tile" href="tel:+982166670674"><small>تلفن دفتر</small><b>021-66670674</b></a>
+        <a class="tile" href="tel:+989121581208"><small>موبایل</small><b>09121581208</b></a>
+        <a class="tile" href="https://wa.me/989056724097"><small>واتس‌اپ و تلگرام</small><b>09056724097</b></a>
+        <a class="tile wide" href="https://www.google.com/maps/search/?api=1&amp;query=35.3438818,51.2389318" target="_blank" rel="noopener"><small>نشانی کارخانه · مسیریابی روی نقشه ←</small><b>شهرک صنعتی شمس‌آباد، بلوار نارنجستان، گلبرگ ۲، پلاک ۸</b></a>
+        <a class="tile wide" href="https://www.google.com/maps/search/?api=1&amp;query=35.6647931,51.3186474" target="_blank" rel="noopener"><small>نشانی فروشگاه · مسیریابی روی نقشه ←</small><b>بازار آهن شادآباد، بلوار بهار، بلوک ۹ شمالی، پلاک ۴۱۳</b></a>
+        <a class="tile wide" href="https://metaliranco.com"><small>وب‌سایت</small><b class="lat">metaliranco.com</b></a>
+      </div>
+    </div>
+    <nav class="fmap" aria-label="نقشهٔ سایت">
+      <div><b>محصولات</b><a href="product-foolad.html">فولاد بست</a><a href="product-coubler.html">بست ثابت</a><a href="product-swivel.html">بست گردان</a><a href="product-hinge.html">بست دوپیچ</a><a href="product-h.html">بست آهنگیر</a><a href="product-pin.html">مغزی لوله</a><a href="product-sleeve.html">اتصال رابط</a><a href="product-base.html">کفشک</a></div>
+      <div><b>شرکت</b><a href="about.html">درباره ما</a><a href="about.html#films">کارخانه و فیلم تولید</a><a href="about.html#quality">کنترل کیفیت</a><a href="docs.html">مدارک و گواهی‌ها</a><a href="verify.html">اصالت کالا</a></div>
+      <div><b>منابع</b><a href="downloads.html">مرکز دانلود</a><a href="spec.html?p=all">برگه‌های مشخصات</a><a href="articles.html">مقالات</a><a href="calc.html">ماشین‌حساب سفارش</a></div>
+      <div><b>زبان‌ها</b><a href="index.html">فارسی</a><a href="en.html" lang="en">English</a><a href="ar.html" lang="ar">العربية</a></div>
+    </nav>
+    <div class="legal"><span>© ۱۴۰۵ نشکن ریزان کیا گستر · شرکت سهامی خاص</span><span>شمارهٔ ثبت ۶۴۹۰۴۸ · شناسهٔ ملی ۱۴۰۱۴۳۲۵۵۵۴</span><span>تولیدکنندهٔ انواع بست داربست از چدن نشکن</span></div>
+  </footer>
+</main>
+<script>
+/* order estimate for a tube-and-clamp facade scaffold: 2 m bays, 2 m lifts, 6 m tubes, bracing every 5 bays */
+(() => { const $ = id => document.getElementById(id); if (!$('cf')) return;
+  const fa = n => n.toLocaleString('fa-IR'), WA = '989056724097';
+  const ITEMS = [['foolad', 'بست چهارپیچ ثابت · فولاد بست', 'KGC-04B'], ['swivel', 'بست چهارپیچ گردان', 'KGC-04S'],
+    ['pin', 'مغزی لوله', 'KGC-JP'], ['sleeve', 'اتصال رابط', 'KGC-SL'], ['base', 'کفشک داربست', 'KGC-BP'], ['h', 'بست آهنگیر (H)', 'KGC-BR']];
+  let list = [];
+  const calc = () => {
+    /* read a field, keep it inside its min/max and say so when it had to be changed */
+    const warn = [];
+    const num = (el, name) => { const min = +el.min, max = +el.max, raw = el.value.trim(), v = +raw;
+      if (raw === '' || !isFinite(v)) { warn.push(`${name} وارد نشده؛ ${fa(min)} متر در نظر گرفته شد.`); return min; }
+      if (v < min) { warn.push(`${name} کمتر از ${fa(min)} متر است؛ ${fa(min)} متر در نظر گرفته شد.`); return min; }
+      if (v > max) { warn.push(`${name} بیشتر از ${fa(max)} متر است؛ ${fa(max)} متر در نظر گرفته شد.`); return max; }
+      return v; };
+    const L = num($('cL'), 'طول'), H = num($('cH'), 'ارتفاع'), rows = +$('cR').value, spare = $('cS').checked ? 1.05 : 1;
+    $('cWarn').hidden = !warn.length; $('cWarn').textContent = warn.join(' ');
+    $('cB').disabled = rows < 2; $('cB').closest('label').classList.toggle('off', rows < 2);
+    const bays = Math.ceil(L / 2), lines = bays + 1, lifts = Math.ceil(H / 2), stds = lines * rows;
+    const joints = len => Math.max(0, Math.ceil(len / 6) - 1);          // joints in a run made of 6 m tubes
+    const ties = $('cT').checked ? Math.ceil(L / 4) * Math.ceil(H / 4) : 0;   // ties every 4 m each way
+    const q = {
+      foolad: 2 * rows * lines * lifts + 2 * lines + ties * rows,       // ledger to standard and transom to ledger at every lift, the two top guard rails, the tie tube to each row
+      swivel: 2 * Math.ceil(bays / 5) * lifts                            // facade braces on the outer face
+        + (rows === 2 && $('cB').checked ? 2 * Math.ceil(lines / 2) * lifts : 0),   // ledger braces across alternate pairs of standards
+      pin: stds * joints(H + 1),                                         // joints in the standards, which run 1 m above the top platform for the rails
+      sleeve: (rows * lifts + 2) * joints(L),                            // joints in the ledgers and in the two guard rails
+      base: stds,
+      h: 2 * ties,                                                       // girder couplers work in pairs
+    };
+    list = ITEMS.map(([k, n, c]) => [n, c, Math.ceil(q[k] * spare)]).filter(r => r[2] > 0);
+    $('ct').tBodies[0].innerHTML = list.map(([n, c, v]) => `<tr><th>${n}<small>${c}</small></th><td>${fa(v)}</td></tr>`).join('');
+    $('cSum').textContent = fa(list.reduce((s, r) => s + r[2], 0)) + ' عدد';
+    const msg = `سلام، برای داربست به طول ${fa(L)} و ارتفاع ${fa(H)} متر استعلام قیمت دارم:\n` + list.map(([n, c, v]) => `• ${n} (${c}): ${fa(v)} عدد`).join('\n');
+    $('cWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; $('cCopy').dataset.msg = msg;
+  };
+  $('cf').addEventListener('input', calc); $('cf').addEventListener('submit', e => e.preventDefault());
+  $('cCopy').onclick = e => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText($('cCopy').dataset.msg).then(() => { $('cCopy').textContent = 'کپی شد ✓'; setTimeout(() => $('cCopy').textContent = 'کپی فهرست', 1800); }); };
+  calc();
+})();
+</script>
+<div class="fab" aria-label="تماس سریع">
+  <a href="https://wa.me/989056724097" target="_blank" rel="noopener" aria-label="پیام در واتس‌اپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 0 1 12 4.6Zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5H9Z"/></svg><span>واتس‌اپ</span></a>
+  <a href="tel:+982156232898" aria-label="تماس با کارخانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>تماس</span></a>
+</div>
+</body>
+</html>
