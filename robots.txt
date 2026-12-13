@@ -3,3 +3,4 @@ Allow: /
 Disallow: /docs.html?edit
 Disallow: /tools/
 Disallow: /_up/
+Sitemap: https://nashkanbast.com/sitemap.xml
