@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/bjacrdfh/public_html/
-    - /bin/tar --exclude='./.git' --exclude='./.gitignore' --exclude='./.cpanel.yml' --exclude='./tools' --exclude='./_up' -cf - . | /bin/tar -xf - -C $DEPLOYPATH
+    - /bin/tar --exclude='./.git' --exclude='./.gitignore' --exclude='./.cpanel.yml' --exclude='./tools' --exclude='./_up' -cf - . | /bin/tar -xf - --no-overwrite-dir -C $DEPLOYPATH
