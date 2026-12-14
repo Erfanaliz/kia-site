@@ -57,23 +57,23 @@ footer{padding:26px 0;font-size:13px;color:var(--ink2)}
 @media (max-width:560px){.wrap{padding:0 16px}.grid article.feat{grid-column:span 2;grid-row:auto}.apps,.tiles{grid-template-columns:1fr}.reel{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto}section{padding:64px 0}.hero{padding:64px 0 48px}}
 
 /* graphite: dark premium, as site.css */
-:root{--bg:#121110;--card:#1b1a18;--ink:#eeeae3;--ink2:#bdb6aa;--amb2:#e3b23a;--line:rgba(238,234,227,.10);color-scheme:dark}
-body{background:radial-gradient(ellipse 70% 40% at 50% 0%,#1d1b18,#121110 70%) no-repeat,#121110}
-header{background:rgba(14,13,12,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root{--bg:#2b2926;--card:#35322e;--ink:#eeeae3;--ink2:#bdb6aa;--amb2:#e3b23a;--line:rgba(238,234,227,.10);color-scheme:dark}
+body{background:radial-gradient(ellipse 70% 40% at 50% 0%,#383530,#2b2926 70%) no-repeat,#2b2926}
+header{background:rgba(43,41,38,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 header nav a:hover{color:var(--amb)}
 .lang a[aria-current]{background:var(--amb);color:#141210;border-color:var(--amb)}
 .btn{border-color:rgba(238,234,227,.3)}
 .btn.pri{color:#141210}
-.grid img{background:radial-gradient(ellipse 55% 50% at 50% 38%,rgba(255,226,170,.28),rgba(255,226,170,0) 68%),linear-gradient(180deg,#3a3631 0%,#25221f 62%,#1c1a18 63%,#151412 100%);
+.grid img{background:radial-gradient(ellipse 55% 50% at 50% 38%,rgba(255,226,170,.28),rgba(255,226,170,0) 68%),linear-gradient(180deg,#4c4740 0%,#3a3631 62%,#302d29 63%,#2b2926 100%);
   filter:drop-shadow(0 0 0 transparent) brightness(1.1)}
 .facts{border-top-color:rgba(238,234,227,.2)}
 .reel figure{border-color:var(--line);background:#000}
 .reel figcaption{background:var(--card);color:var(--ink2);border-top-color:var(--line)}
-.contact{background:#0d0c0b;color:var(--ink);border-top:1px solid rgba(232,177,0,.5)}
+.contact{background:#24221f;color:var(--ink);border-top:1px solid rgba(232,177,0,.5)}
 .tiles{background:var(--line)}
-.tiles a{background:#161513}
+.tiles a{background:#302d29}
 .contact .btn{border-color:rgba(238,234,227,.4)}
-footer{background:#0d0c0b;color:var(--ink2)}
+footer{background:#24221f;color:var(--ink2)}
 
 /* product names link to the product pages; roomier tap targets in the header */
 #products h3 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(232,177,0,.45)}

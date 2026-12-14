@@ -80,7 +80,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
 }
 @media (prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
-<meta name="theme-color" content="#121110">
+<meta name="theme-color" content="#2b2926">
 <link rel="icon" href="img/logo-kia.png">
 </head>
 <body>
@@ -113,7 +113,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
 
 <script>
 /* if anything stops the 3D view from starting, say so on the page instead of leaving it dark */
-(function(){ const show = m => { const el = document.getElementById('load'); if (!el) return; el.style.opacity = 1; el.style.background = '#121315';
+(function(){ const show = m => { const el = document.getElementById('load'); if (!el) return; el.style.opacity = 1; el.style.background = '#2b2926';
   el.innerHTML = '<div style="max-width:520px;padding:16px;text-align:center;line-height:1.9">مدل سه‌بعدی باز نشد.<br><small style="color:#9a958d;direction:ltr;display:block">' + String(m).replace(/</g, '&lt;').slice(0, 300) + '</small></div>'; };
   addEventListener('error', e => { if (e instanceof ErrorEvent) show(e.message); else if (e.target && e.target.tagName === 'SCRIPT') show('script: ' + e.target.src); }, true);
   addEventListener('unhandledrejection', e => show(e.reason && (e.reason.message || e.reason) || 'error'));
@@ -335,10 +335,14 @@ function frame(now, dtFixed, skip){
   if (tT > 0 && LB.length) {
     const N = LB.length, s = Math.min(1, Math.max(0, (openT - .44) / (.97 - .44))) * (N - 1), i0 = Math.floor(s), i1 = Math.min(N - 1, i0 + 1), b = ease(sstep(.35, .65, s - i0));
     const at = j => { const ob = LB[j].i.obj; bx.setFromObject(ob);   // a part, or (one-piece products) a marker point on the casting
-      if (bx.isEmpty()) return {c: ob.getWorldPosition(new THREE.Vector3()), r: fItem ? fItem.size * fItem.fit * .5 : 60};
+      if (bx.isEmpty()) return {c: ob.getWorldPosition(new THREE.Vector3()), r: fItem ? fItem.size * fItem.fit * .5 : 60, one: true};
       return {c: bx.getCenter(new THREE.Vector3()), r: bx.getBoundingSphere(sph).radius}; };
     const A = at(i0), B = at(i1), c = A.c.lerp(B.c, b), r = THREE.MathUtils.lerp(A.r, B.r, b);
-    const dir = tmpV.copy(camPos).sub(camLook).normalize(), dist = Math.max(mob ? 190 : 165, r * (mob ? 6 : 5));
+    let dist = Math.max(mob ? 190 : 165, r * (mob ? 6 : 5)); const dir = tmpV.copy(camPos).sub(camLook).normalize();
+    if (A.one && fItem) {   // one-piece castings (pin, base plate): keep the whole piece in frame, even on a narrow phone screen
+      const ht = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect);
+      dist = Math.max(dist, fItem.size * fItem.fit * .62 / ht);
+      if (mob) c.lerp(fItem.root.getWorldPosition(tmpW), .85); }
     camPos.lerp(tmpW.copy(c).addScaledVector(dir, dist), tT); camLook.lerp(c, tT);
     tourCur = b < .5 ? i0 : i1;
   }
@@ -388,14 +392,15 @@ else renderer.setAnimationLoop(frame);
 </script>
 
 <style>/* graphite theme, as site.css */
-:root{--bg:#121110;--bone:#eeeae3;--mute:#8c857a;--line:rgba(238,234,227,.12);--accent-ink:#e3b23a;color-scheme:dark}
-body{background:#121110;background-image:radial-gradient(ellipse 60% 45% at 50% 46%,rgba(255,226,170,.16) 0%,rgba(255,226,170,.04) 45%,transparent 72%),radial-gradient(ellipse 85% 40% at 50% 112%,rgba(232,177,0,.14) 0%,rgba(232,177,0,.04) 45%,transparent 75%),radial-gradient(ellipse 80% 70% at 50% 50%,#24211d 0%,#151412 60%,#0b0a09 100%)}
+:root{--bg:#2b2926;--bone:#eeeae3;--mute:#a59e92;--line:rgba(238,234,227,.12);--accent-ink:#e3b23a;color-scheme:dark}
+body{background:#2b2926;background-image:radial-gradient(ellipse 60% 45% at 50% 46%,rgba(255,226,170,.16) 0%,rgba(255,226,170,.04) 45%,transparent 72%),radial-gradient(ellipse 85% 40% at 50% 112%,rgba(232,177,0,.14) 0%,rgba(232,177,0,.04) 45%,transparent 75%),radial-gradient(ellipse 80% 70% at 50% 50%,#24211d 0%,#2b2926 60%,#201e1b 100%)}
 .intro p{color:#bdb6aa}.nm b{color:#a39c90}.nm.on b{color:var(--bone)}
 .panel p{color:#bdb6aa}
 .nav button,.back{background:rgba(238,234,227,.05);color:var(--bone)}.nav button:hover,.back:hover{background:rgba(232,177,0,.1)}
 .lb .ln{background:rgba(238,234,227,.55)}
-.lb .box{background:rgba(16,15,14,.88);box-shadow:0 14px 30px rgba(0,0,0,.45)}.lb span{color:#bdb6aa}
-.load{background:#121110}
+.lb .box{background:rgba(43,41,38,.88);box-shadow:0 14px 30px rgba(0,0,0,.45)}.lb span{color:#bdb6aa}
+@media (max-width:760px){.lb span{display:none}.lb .box{width:auto;max-width:160px}.intro p{display:none}}
+.load{background:#2b2926}
 .pp-go{align-self:flex-start;background:#e8b100;color:#141210;font-weight:700;font-size:14px;text-decoration:none;padding:10px 18px;margin-top:4px}.pp-go:hover{background:#f5c21a}
 </style>
 </body></html>
