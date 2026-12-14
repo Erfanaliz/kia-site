@@ -720,3 +720,6 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
   .pp-head .pp-line{-webkit-line-clamp:3}
   .pp-note{display:none}
 }
+
+/* home: the 3D story plays without the large chapter cards over it */
+.story:not(.hero) .card{display:none!important}
