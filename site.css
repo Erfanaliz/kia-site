@@ -723,3 +723,5 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
 
 /* home: the 3D story plays without the large chapter cards over it */
 .story:not(.hero) .card{display:none!important}
+
+.pp-read{margin:28px 0 8px}.pp-read a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}.pp-read a:hover{color:var(--accent)}
