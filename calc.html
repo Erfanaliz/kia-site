@@ -18,7 +18,7 @@
 <link rel="icon" href="img/logo-kia.png">
 <link rel="preload" href="fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <style>body.page .sheet{opacity:1!important;visibility:visible!important}body.page main{padding-top:84px}</style>
 </head>
 <body class="page sheets">
@@ -53,7 +53,7 @@
         <label class="chk"><input id="cT" type="checkbox"> مهار به سازهٔ فولادی (بست آهنگیر)</label>
         <label class="chk"><input id="cS" type="checkbox" checked> ۵٪ قطعهٔ اضافه برای جایگزینی</label>
         <p class="calc-warn" id="cWarn" role="status" hidden></p>
-        <p class="calc-note">فرض‌ها: دهانهٔ ۲ متر، ارتفاع طبقهٔ داربست ۲ متر، لولهٔ ۶ متری؛ پایه‌ها ۱ متر بالاتر از سکوی آخر برای نرده؛ دو ردیف نردهٔ حفاظتی در سکوی بالا؛ بادبند نما در هر ۵ دهانه؛ مهار هر ۴ متر در طول و ارتفاع، هر مهار با ۲ بست آهنگیر و بست‌های ثابتِ اتصال لولهٔ مهار به داربست. عددها تخمینی‌اند؛ طرح نهایی داربست را مهندس ایمنی تأیید کند.</p>
+        <p class="calc-note">بست‌ها گونی‌ای فروخته می‌شوند: هر گونی ۲۰ عدد بست و حداقل سفارش یک گونی است. فرض‌ها: دهانهٔ ۲ متر، ارتفاع طبقهٔ داربست ۲ متر، لولهٔ ۶ متری؛ پایه‌ها ۱ متر بالاتر از سکوی آخر برای نرده؛ دو ردیف نردهٔ حفاظتی در سکوی بالا؛ بادبند نما در هر ۵ دهانه؛ مهار هر ۴ متر در طول و ارتفاع، هر مهار با ۲ بست آهنگیر و بست‌های ثابتِ اتصال لولهٔ مهار به داربست. عددها تخمینی‌اند؛ طرح نهایی داربست را مهندس ایمنی تأیید کند.</p>
       </form>
       <div class="calc-out">
         <table class="spec" id="ct"><tbody></tbody></table>
@@ -122,10 +122,11 @@
       base: stds,
       h: 2 * ties,                                                       // girder couplers work in pairs
     };
-    list = ITEMS.map(([k, n, c]) => [n, c, Math.ceil(q[k] * spare)]).filter(r => r[2] > 0);
-    $('ct').tBodies[0].innerHTML = list.map(([n, c, v]) => `<tr><th>${n}<small>${c}</small></th><td>${fa(v)}</td></tr>`).join('');
+    const SACK = new Set(['foolad', 'swivel', 'h']);
+    list = ITEMS.map(([k, n, c]) => [n, c, Math.ceil(q[k] * spare), SACK.has(k) ? Math.ceil(q[k] * spare / 20) : 0]).filter(r => r[2] > 0);
+    $('ct').tBodies[0].innerHTML = list.map(([n, c, v, g]) => `<tr><th>${n}<small>${c}</small></th><td>${fa(v)}${g ? `<small>${fa(g)} گونی</small>` : ''}</td></tr>`).join('');
     $('cSum').textContent = fa(list.reduce((s, r) => s + r[2], 0)) + ' عدد';
-    const msg = `سلام، برای داربست به طول ${fa(L)} و ارتفاع ${fa(H)} متر استعلام قیمت دارم:\n` + list.map(([n, c, v]) => `• ${n} (${c}): ${fa(v)} عدد`).join('\n');
+    const msg = `سلام، برای داربست به طول ${fa(L)} و ارتفاع ${fa(H)} متر استعلام قیمت دارم:\n` + list.map(([n, c, v, g]) => `• ${n} (${c}): ${fa(v)} عدد${g ? ` (${fa(g)} گونی)` : ''}`).join('\n');
     $('cWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; $('cCopy').dataset.msg = msg;
   };
   $('cf').addEventListener('input', calc); $('cf').addEventListener('submit', e => e.preventDefault());
