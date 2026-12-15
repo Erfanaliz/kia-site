@@ -725,3 +725,6 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
 .story:not(.hero) .card{display:none!important}
 
 .pp-read{margin:28px 0 8px}.pp-read a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}.pp-read a:hover{color:var(--accent)}
+
+.real-gal img{display:block;width:100%;aspect-ratio:9/12;object-fit:cover}
+.art-fig{margin:28px 0}.art-fig img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto;border:1px solid var(--line)}.art-fig figcaption{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
