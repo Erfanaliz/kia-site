@@ -41,3 +41,4 @@
 - هفتهٔ ۲ (انواع بست): article-coupler-types.html
 - هفتهٔ ۴ (وزن بست): article-light-heavy-coupler.html
 - هفتهٔ ۹ (قیمت بست): article-coupler-price.html
+- هفتهٔ ۵ (مغزی و غلاف): article-pin-sleeve.html
