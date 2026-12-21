@@ -1690,7 +1690,7 @@ function start(){
     warmGPU();
     setLoad(1); frame(performance.now(), 1 / 60);
     document.documentElement.classList.add('live'); setTimeout(() => $('poster')?.remove(), 1200);   // the live scene takes over from the picture
-    load.style.opacity = 0; setTimeout(() => load.remove(), 700); });
+    if (load) { load.style.opacity = 0; setTimeout(() => load.remove(), 700); } });
   if (TEST) { window.__go = t => { const i = Math.min(centers.length - 1, Math.floor(t)), y = centers[i] + (t - i) * ((centers[i + 1] ?? centers[i]) - centers[i]) - innerHeight / 2;
       scrollTo({top: Math.max(0, y), behavior: 'instant'}); frame(performance.now(), 1 / 30); frame(performance.now(), 1 / 30); return stopT(); };
     window.__ready = ready; window.__s = {scene, sun, renderer, camera, M, THREE, real, frame, SWAP}; return; }

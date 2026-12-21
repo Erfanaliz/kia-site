@@ -732,3 +732,6 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
 .src{margin:24px 0 0;font-size:.9em;color:var(--ink2)}.src a{color:var(--ink2)}
 #ct td small{display:block;font-size:.78em;color:var(--ink2);font-weight:400;margin-top:2px}
 .art-fig.wide img{max-width:100%;border:0}
+
+.still-btn{position:fixed;inset-inline:12px;inset-block-end:14px;z-index:15;margin-inline:auto;max-width:max-content;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,20,18,.78);color:#eee;font:inherit;font-size:13px;backdrop-filter:blur(6px)}
+.still-btn:disabled{opacity:.7}
