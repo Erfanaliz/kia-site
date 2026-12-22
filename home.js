@@ -1683,13 +1683,14 @@ const ready = loadReal().catch(e => console.error('parts failed to load', e));
 renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}).finally(start) : start();
 function start(){
   frame(performance.now(), 0);
-  // the page opens only once every fitting is the real casting, so nothing plain is ever seen
+  // the live scene takes over from the picture as soon as the first frame is drawn; the real castings, their simplified versions and the GPU warm-up follow in the background, a piece at a time, so the page never freezes
   const load = $('load'); setLoad(.8);
-  ready.then(() => { swapNear(); collectHeavy();
-    for (const h of HEAVY) for (const lv of ['fine', false, true]) cluster(h.full, h.cast, lv);   // simplify every part once while the loader shows, not mid-scroll
+  document.documentElement.classList.add('live'); setTimeout(() => $('poster')?.remove(), 1200);
+  const yieldMain = () => new Promise(r => setTimeout(r, 0));
+  ready.then(async () => { swapNear(); collectHeavy(); await yieldMain();
+    for (const h of HEAVY) for (const lv of ['fine', false, true]) { cluster(h.full, h.cast, lv); await yieldMain(); }   // simplify every part once, early, not mid-scroll
     warmGPU();
     setLoad(1); frame(performance.now(), 1 / 60);
-    document.documentElement.classList.add('live'); setTimeout(() => $('poster')?.remove(), 1200);   // the live scene takes over from the picture
     if (load) { load.style.opacity = 0; setTimeout(() => load.remove(), 700); } });
   if (TEST) { window.__go = t => { const i = Math.min(centers.length - 1, Math.floor(t)), y = centers[i] + (t - i) * ((centers[i + 1] ?? centers[i]) - centers[i]) - innerHeight / 2;
       scrollTo({top: Math.max(0, y), behavior: 'instant'}); frame(performance.now(), 1 / 30); frame(performance.now(), 1 / 30); return stopT(); };
