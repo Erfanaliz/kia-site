@@ -85,7 +85,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
 </head>
 <body>
 
-<div class="stage" aria-hidden="true"><i class="rays"></i><i class="dots"></i><i class="ghost">KGC</i><i class="floor"></i><i class="grain"></i><i class="vig"></i><i class="frame"></i><i class="tag l">CAST DUCTILE IRON · SCAFFOLD FITTINGS</i><i class="tag b">NASHKAN RIZAN KIA GOSTAR</i></div>
+<div class="stage" aria-hidden="true"><i class="glow"></i><i class="shine"></i><i class="halo"></i><i class="dial"></i><i class="horizon"></i><div class="em"><b style="--l:18%;--s:1.6px;--d:12.2s;--dl:-4.2s;--x:-53px"></b><b style="--l:74%;--s:1.7px;--d:14.0s;--dl:-16.5s;--x:-41px"></b><b style="--l:56%;--s:2.6px;--d:12.6s;--dl:-10.8s;--x:-47px"></b><b style="--l:45%;--s:2.5px;--d:19.8s;--dl:-0.7s;--x:37px"></b><b style="--l:27%;--s:4.3px;--d:16.4s;--dl:-2.1s;--x:-36px"></b><b style="--l:82%;--s:3.1px;--d:19.9s;--dl:-5.3s;--x:-37px"></b><b style="--l:75%;--s:3.2px;--d:17.3s;--dl:-19.5s;--x:22px"></b><b style="--l:50%;--s:3.2px;--d:10.5s;--dl:-8.6s;--x:52px"></b><b style="--l:52%;--s:3.2px;--d:19.1s;--dl:-0.1s;--x:21px"></b><b style="--l:52%;--s:3.2px;--d:9.7s;--dl:-10.0s;--x:57px"></b><b style="--l:2%;--s:2.6px;--d:12.4s;--dl:-11.5s;--x:45px"></b><b style="--l:59%;--s:4.2px;--d:17.9s;--dl:-14.7s;--x:3px"></b><b style="--l:61%;--s:3.9px;--d:16.6s;--dl:-12.6s;--x:51px"></b><b style="--l:40%;--s:2.1px;--d:10.6s;--dl:-0.4s;--x:3px"></b><b style="--l:85%;--s:3.7px;--d:9.8s;--dl:-8.4s;--x:-22px"></b><b style="--l:34%;--s:3.5px;--d:11.5s;--dl:-7.0s;--x:22px"></b><b style="--l:42%;--s:4.4px;--d:14.9s;--dl:-4.9s;--x:5px"></b><b style="--l:24%;--s:2.9px;--d:14.3s;--dl:-9.3s;--x:-4px"></b><b style="--l:99%;--s:4.3px;--d:10.9s;--dl:-6.6s;--x:-55px"></b><b style="--l:71%;--s:3.0px;--d:9.3s;--dl:-17.9s;--x:48px"></b><b style="--l:87%;--s:3.1px;--d:10.6s;--dl:-16.3s;--x:53px"></b><b style="--l:85%;--s:3.0px;--d:16.5s;--dl:-8.6s;--x:14px"></b><b style="--l:4%;--s:1.8px;--d:18.5s;--dl:-19.1s;--x:33px"></b><b style="--l:63%;--s:1.8px;--d:11.3s;--dl:-8.6s;--x:15px"></b><b style="--l:93%;--s:2.7px;--d:11.1s;--dl:-15.8s;--x:33px"></b><b style="--l:23%;--s:4.1px;--d:10.2s;--dl:-8.9s;--x:38px"></b><b style="--l:77%;--s:3.2px;--d:20.9s;--dl:-19.5s;--x:-22px"></b><b style="--l:15%;--s:1.9px;--d:9.9s;--dl:-8.2s;--x:-39px"></b><b style="--l:91%;--s:3.1px;--d:18.6s;--dl:-11.0s;--x:53px"></b><b style="--l:18%;--s:3.8px;--d:13.6s;--dl:-11.2s;--x:59px"></b></div><i class="vig"></i><i class="tag l">CAST DUCTILE IRON · SCAFFOLD FITTINGS</i><i class="tag b">NASHKAN RIZAN KIA GOSTAR</i></div>
 <canvas id="c" role="img" aria-label="ردیف محصولات بست داربست به صورت سه‌بعدی؛ موس ردیف را جابه‌جا می‌کند و اسکرول قطعات محصول انتخاب‌شده را باز می‌کند"></canvas>
 <div class="load" id="load">در حال آماده‌کردن محصولات…</div>
 <header>
@@ -402,20 +402,26 @@ body{background:#2b2926;background-image:radial-gradient(ellipse 60% 45% at 50% 
 .lb .box{background:rgba(43,41,38,.88);box-shadow:0 14px 30px rgba(0,0,0,.45)}.lb span{color:#bdb6aa}
 @media (max-width:760px){.lb span{display:none}.lb .box{width:auto;max-width:160px}.intro p{display:none}}
 .load{background:#2b2926}
-/* studio backdrop: light shafts, a blueprint dot grid, a perspective floor grid, a ghosted outline mark and a hairline frame; all CSS, behind the 3D row */
+/* backdrop «کوره»: molten amber glow rising from the floor, a warm halo with a slow tick dial behind the row, a hot horizon line and drifting embers; all CSS */
 .stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.stage>*{position:absolute}
-.stage .rays{inset:-10% -10% 30% -10%;background:conic-gradient(from 188deg at 50% -8%,transparent 0 0deg,rgba(255,226,170,.11) 9deg,transparent 22deg,rgba(255,226,170,.075) 34deg,transparent 46deg,rgba(255,226,170,.09) 58deg,transparent 72deg,rgba(255,226,170,.04) 84deg,transparent 100deg);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
-.stage .dots{inset:0;background-image:radial-gradient(rgba(238,234,227,.16) 1px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 0%,transparent 72%);opacity:.55}
-.stage .ghost{inset-inline:0;top:24vh;text-align:center;font-family:var(--display);font-size:min(31vw,520px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(238,234,227,.10);direction:ltr;user-select:none;white-space:nowrap}
-.stage .floor{left:-70%;right:-70%;bottom:0;height:75%;transform:perspective(650px) rotateX(60deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(232,177,0,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(232,177,0,.30) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 92%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 92%)}
-.stage .frame{inset:12px;--c:rgba(232,177,0,.5);border:1px solid rgba(238,234,227,.045);background:linear-gradient(var(--c),var(--c)) 0 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1px 22px no-repeat}
-.stage .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(238,234,227,.3);direction:ltr;white-space:nowrap}
-.stage .tag.l{left:26px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;translate:0 0}
+.stage>i,.stage>div{position:absolute;display:block}
+.stage .glow{inset:auto -20% -30% -20%;height:90%;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(255,122,24,.42) 0%,rgba(232,150,20,.2) 32%,rgba(232,177,0,.06) 58%,transparent 76%)}
+.stage .halo{left:50%;top:53%;width:min(86vw,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,222,160,.36) 0%,rgba(255,190,90,.17) 34%,rgba(255,150,40,.06) 58%,transparent 70%)}
+.stage .dial{left:50%;top:53%;width:min(78vw,680px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(232,177,0,.28);box-shadow:0 0 0 min(5vw,44px) transparent,0 0 60px rgba(232,150,20,.12) inset}
+.stage .dial::before{content:'';position:absolute;inset:-4.5%;border-radius:50%;background:repeating-conic-gradient(rgba(232,177,0,.55) 0 .35deg,transparent .35deg 3deg);-webkit-mask:radial-gradient(circle,transparent 0 94.2%,#000 94.5% 100%);mask:radial-gradient(circle,transparent 0 94.2%,#000 94.5% 100%);animation:spin 90s linear infinite}
+.stage .dial::after{content:'';position:absolute;inset:11%;border-radius:50%;border:1px dashed rgba(238,234,227,.14)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .horizon{inset-inline:0;top:73%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,170,60,.7) 50%,transparent);box-shadow:0 0 22px 5px rgba(255,140,30,.35)}
+.stage .shine{inset-inline:0;top:73%;height:27%;background:linear-gradient(180deg,rgba(255,140,30,.16),transparent 70%)}
+.stage .em{inset:0}
+.stage .em b{position:absolute;left:var(--l);bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#ffc15a;box-shadow:0 0 calc(var(--s)*3) calc(var(--s)*.8) rgba(255,150,40,.7);opacity:0;animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}70%{opacity:.5}100%{transform:translate(var(--x),-78vh);opacity:0}}
+.stage .vig{inset:0;background:radial-gradient(ellipse 120% 100% at 50% 50%,transparent 50%,rgba(8,7,6,.6) 100%)}
+.stage .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(238,234,227,.32);direction:ltr;white-space:nowrap}
+.stage .tag.l{left:26px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center}
 .stage .tag.b{left:30px;bottom:24px}
-.stage .grain{inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.stage .vig{inset:0;background:radial-gradient(ellipse 120% 100% at 50% 45%,transparent 55%,rgba(10,9,8,.5) 100%)}
-@media (max-width:760px){.stage .ghost{top:21vh;font-size:44vw}.stage .tag{display:none}.stage .frame{inset:8px}.stage .floor{background-size:56px 56px}}
+@media (max-width:760px){.stage .tag{display:none}.stage .em b:nth-child(n+15){display:none}.stage .halo{top:50%}.stage .dial{top:50%}}
+@media (prefers-reduced-motion:reduce){.stage .dial::before,.stage .em b{animation:none}.stage .em{display:none}}
 
 .pp-go{align-self:flex-start;background:#e8b100;color:#141210;font-weight:700;font-size:14px;text-decoration:none;padding:10px 18px;margin-top:4px}.pp-go:hover{background:#f5c21a}
 </style>
