@@ -258,8 +258,15 @@
 /* the live 3D scene starts after the page has loaded, never in competition with the first paint; on a slow link, data saver or a very low-memory phone the picture stays and the scene is not downloaded (about 5 MB) */
 (() => { const de = document.documentElement, c = navigator.connection || {}, small = Math.min(innerWidth, innerHeight) < 600, test = /[?&]test/.test(location.search);
   const slow = !test && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (small && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
-  if (slow) { de.classList.add('still'); document.getElementById('load')?.remove(); const b = document.createElement('button'); b.type = 'button'; b.className = 'still-btn'; b.textContent = 'نمایش زندهٔ سه‌بعدی (حدود ۵ مگابایت)'; b.onclick = () => { b.textContent = 'در حال بارگذاری…'; b.disabled = true; import('./home.js?v=2').then(() => setTimeout(() => b.remove(), 1500)); }; document.body.append(b); return; }
-  const go = () => import('./home.js?v=2');
+  const go = () => { warm(); return import('./home.js?v=3'); };
+  /* fetch the modules and the part data side by side with building the scene, instead of one after another once it is built */
+  const warm = () => { const add = (rel, href, o) => { const l = document.createElement('link'); l.rel = rel; l.href = href; for (const k in o) l.setAttribute(k, o[k]); document.head.append(l); };
+    for (const m of ['_lib/three/build/three.module.js', 'models.js', 'body3d.js', 'hw.js']) add('modulepreload', m);
+    for (const d of ['base/base3', 'pin/pin3', 'leaf/leaf3', 'hinge/body', 'hinge/jaw', 'hclamp/body', 'hclamp/jaw', 'body/body2', 'swivel/half'])
+      for (const e of ['json', 'gz']) add('preload', d + '.' + e, {as: 'fetch', crossorigin: 'anonymous'});
+    for (const i of ['hw/bolt', 'hw/nutface', 'hw/nutside', 'hw/washer', 'base/top', 'body/top', 'swivel/skin'])
+      add('preload', i + '.jpg', {as: 'image', crossorigin: 'anonymous', fetchpriority: 'low'}); };
+  if (slow) { de.classList.add('still'); document.getElementById('load')?.remove(); const b = document.createElement('button'); b.type = 'button'; b.className = 'still-btn'; b.textContent = 'نمایش زندهٔ سه‌بعدی (حدود ۵ مگابایت)'; b.onclick = () => { b.textContent = 'در حال بارگذاری…'; b.disabled = true; go().then(() => setTimeout(() => b.remove(), 1500)); }; document.body.append(b); return; }
   const start = () => test ? go() : 'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: small ? 3000 : 1500}) : setTimeout(go, 400);
   document.readyState === 'complete' ? start() : addEventListener('load', start, {once: true});
 })();

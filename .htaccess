@@ -1,0 +1,8 @@
+# speed: long cache for files that rarely change (versioned or unversioned), short for code
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/x-gzip "access plus 1 month"
+  ExpiresByType application/json "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType text/css "access plus 1 day"
+</IfModule>
