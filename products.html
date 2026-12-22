@@ -85,6 +85,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
 </head>
 <body>
 
+<div class="stage" aria-hidden="true"><i class="rays"></i><i class="dots"></i><i class="ghost">KGC</i><i class="floor"></i><i class="grain"></i><i class="vig"></i><i class="frame"></i><i class="tag l">CAST DUCTILE IRON · SCAFFOLD FITTINGS</i><i class="tag b">NASHKAN RIZAN KIA GOSTAR</i></div>
 <canvas id="c" role="img" aria-label="ردیف محصولات بست داربست به صورت سه‌بعدی؛ موس ردیف را جابه‌جا می‌کند و اسکرول قطعات محصول انتخاب‌شده را باز می‌کند"></canvas>
 <div class="load" id="load">در حال آماده‌کردن محصولات…</div>
 <header>
@@ -401,6 +402,21 @@ body{background:#2b2926;background-image:radial-gradient(ellipse 60% 45% at 50% 
 .lb .box{background:rgba(43,41,38,.88);box-shadow:0 14px 30px rgba(0,0,0,.45)}.lb span{color:#bdb6aa}
 @media (max-width:760px){.lb span{display:none}.lb .box{width:auto;max-width:160px}.intro p{display:none}}
 .load{background:#2b2926}
+/* studio backdrop: light shafts, a blueprint dot grid, a perspective floor grid, a ghosted outline mark and a hairline frame; all CSS, behind the 3D row */
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.stage>*{position:absolute}
+.stage .rays{inset:-10% -10% 30% -10%;background:conic-gradient(from 188deg at 50% -8%,transparent 0 0deg,rgba(255,226,170,.11) 9deg,transparent 22deg,rgba(255,226,170,.075) 34deg,transparent 46deg,rgba(255,226,170,.09) 58deg,transparent 72deg,rgba(255,226,170,.04) 84deg,transparent 100deg);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+.stage .dots{inset:0;background-image:radial-gradient(rgba(238,234,227,.16) 1px,transparent 1.4px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 0%,transparent 72%);opacity:.55}
+.stage .ghost{inset-inline:0;top:24vh;text-align:center;font-family:var(--display);font-size:min(31vw,520px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(238,234,227,.10);direction:ltr;user-select:none;white-space:nowrap}
+.stage .floor{left:-70%;right:-70%;bottom:0;height:75%;transform:perspective(650px) rotateX(60deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(232,177,0,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(232,177,0,.30) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 92%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 92%)}
+.stage .frame{inset:12px;--c:rgba(232,177,0,.5);border:1px solid rgba(238,234,227,.045);background:linear-gradient(var(--c),var(--c)) 0 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/1px 22px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1px 22px no-repeat}
+.stage .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:rgba(238,234,227,.3);direction:ltr;white-space:nowrap}
+.stage .tag.l{left:26px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;translate:0 0}
+.stage .tag.b{left:30px;bottom:24px}
+.stage .grain{inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.stage .vig{inset:0;background:radial-gradient(ellipse 120% 100% at 50% 45%,transparent 55%,rgba(10,9,8,.5) 100%)}
+@media (max-width:760px){.stage .ghost{top:21vh;font-size:44vw}.stage .tag{display:none}.stage .frame{inset:8px}.stage .floor{background-size:56px 56px}}
+
 .pp-go{align-self:flex-start;background:#e8b100;color:#141210;font-weight:700;font-size:14px;text-decoration:none;padding:10px 18px;margin-top:4px}.pp-go:hover{background:#f5c21a}
 </style>
 </body></html>
