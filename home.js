@@ -14,6 +14,7 @@ const $ = id => document.getElementById(id);
 const TEST = /[?&]test/.test(location.search);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = Math.min(innerWidth, innerHeight) < 600;
+const breathe = () => new Promise(r => setTimeout(r, 0));   // the scene is built in pieces, so taps and scrolling get through in between
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const Y = V(0, 1, 0), X = V(1, 0, 0), Z = V(0, 0, 1), QI = new THREE.Quaternion();
 const clamp01 = x => Math.min(1, Math.max(0, x));
@@ -84,12 +85,14 @@ scene.fog = new THREE.Fog(0xdcc3a6, 140, 2200);
 const CENTER = V(4, 18, -2);
 const sun = new THREE.DirectionalLight(0xffc894, 5.2);
 sun.position.copy(SUN).multiplyScalar(260).add(CENTER); sun.target.position.copy(CENTER);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);   // shadows redraw only when the scaffold grows, so a sharper map costs little renderer.shadowMap.autoUpdate = false;
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);   // shadows redraw only when the scaffold grows, so a sharper map costs little
+sun.shadow.autoUpdate = false; sun.shadow.needsUpdate = true;   // redrawn from frame(): a few times a second is enough for the traffic and the crane
 Object.assign(sun.shadow.camera, {left: -70, right: 70, top: 70, bottom: -70, near: 80, far: 460});
 sun.shadow.bias = -.0002; sun.shadow.normalBias = .03;
 scene.add(sun, sun.target);
 scene.add(new THREE.HemisphereLight(0xb4c8e0, 0x8a7a64, 1.05));
 
+await breathe();
 /* ======================================================================= painted textures */
 function paint(w, h, draw, srgb = true){
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
@@ -214,6 +217,7 @@ const flameTex = paint(64, 128, (g, w, h) => {
 const castGrain = new THREE.TextureLoader().load('img/cast.jpg');
 castGrain.colorSpace = THREE.SRGBColorSpace; castGrain.wrapS = castGrain.wrapT = THREE.RepeatWrapping; castGrain.repeat.set(4, 4);
 
+await breathe();
 /* ======================================================================= materials */
 const std = o => new THREE.MeshStandardMaterial(o);
 const painted = (color, rough = .6, metal = .35) => std({color, map: paintTex, roughness: rough, metalness: metal, envMapIntensity: .7});
@@ -392,6 +396,7 @@ function gSleeve(seg){
 const BRACE = Math.atan2(1.5, 2.2), SWG = .072;
 const G = {coupler: gCoupler(10), twoBolt: gTwoBolt(10), swivelUp: gSwivel(10, BRACE), swivelDn: gSwivel(10, Math.PI - BRACE)};
 
+await breathe();
 /* ======================================================================= ground, roads, far plant, mountains */
 M.gravel.polygonOffset = true; M.gravel.polygonOffsetFactor = 4; M.gravel.polygonOffsetUnits = 4;   // the gravel sits a hair behind the paving and plots that lie flush on it: no flicker between them
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), M.gravel); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -413,6 +418,7 @@ roadTex.wrapS = THREE.RepeatWrapping;
   const mtn = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, fog: false})); mtn.position.set(-300, 0, -2000); scene.add(mtn);
 }
 
+await breathe();
 /* ======================================================================= steel helpers */
 /* an I-section of depth d and width b, centred at c, running along `ax`, its web in the plane of ax and `up` */
 function iSec(I, c, len, ax, up, d = .3, b = .3){
@@ -428,6 +434,7 @@ function handrail(I, pts, y0, close = false){
     tube(I, V(a.x, y0, a.z), V(a.x, y0 + 1.1, a.z), .024); }
 }
 
+await breathe();
 /* ======================================================================= the distillation column */
 const COL = {x: 0, z: 0, r: 2.6, rj: 2.75, h: 52, skirt: 6}, OR_ = 4.4, RACK_T2 = 8.5;
 {
@@ -658,6 +665,7 @@ const scaffold = new THREE.Group(); scene.add(scaffold);
 Object.values(S).forEach(I => I.build(scaffold));
 ao(0, 0, 13, 13);
 
+await breathe();
 /* ======================================================================= the pipe rack, with an access scaffold tied to it */
 const RACK = {x0: 14, x1: 20, z0: -48, z1: 42, bay: 6, t1: 5.5, t2: 8.5};
 const HBAY = 6;                                                  // the bay (z 6..12) whose west beam carries the H coupler
@@ -700,6 +708,7 @@ const access = {tube: new Inst(CYL, M.steel), wood: new Inst(BOXX, M.wood), cpl:
   HC.pos = V(RACK.x0, RACK.t2 - .4, HC.tieZ);                    // until the model has loaded
 }
 
+await breathe();
 /* ======================================================================= storage tanks, heater, vessels, flare */
 function tank(x, z, r, h){
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
@@ -1279,6 +1288,7 @@ const FLARE = [], PLUME = [], ANIM = [];
   Object.values(F).forEach(I => I.build(scene));
 }
 
+await breathe();
 /* ======================================================================= truck crane bringing up tubes */
 const crane = {};
 {
@@ -1316,6 +1326,7 @@ const crane = {};
   ao(x, z, 16, 9);
 }
 
+await breathe();
 /* ======================================================================= the real parts, in their places */
 const real = {}, clones = [], SWAP = {list: [], make: null, sets: {}, far: {}}, PIN_SLEEVE = {o: null};
 const callouts = {};      // stop index -> [{obj, t, d, img}]
@@ -1337,6 +1348,7 @@ async function loadReal(){
   const bare = o => { (o.parts || []).forEach(p => { if (p.id.startsWith('pipe') || p.id === 'profile') p.obj.visible = false; });
     o.root.traverse(n => { if (n.isMesh && n.material && n.material.color && [0x6f7377, 0x55595c].includes(n.material.color.getHex())) n.visible = false; }); return o; };
   const [base, pin, fb, cb, sw, hg, sl, hc] = await Promise.all([m.buildBase(), m.buildPin(), m.buildFoolad(), m.buildCoubler(), m.buildSwivel(), m.buildHinge(), m.buildSleeve(), m.buildHclamp()].map(p => p.then(fit)));
+  await precompile([base, pin, fb, cb, sw, hg, sl, hc].map(o => o.root));
   base.open(0); base.root.updateMatrixWorld(true); pin.open(0);
   [fb, cb, sw, hg, sl, hc].forEach(o => bare(flat(o)));
   /* the swivel: its second half turned to the brace's angle about the rivet (the halves sit 72 mm apart) */
@@ -1410,6 +1422,7 @@ async function loadReal(){
 }
 const SW_UP = Math.PI / 2 - BRACE, SW_DN = Math.PI / 2 + BRACE;     // angle between the swivel's halves on rising and falling braces
 
+await breathe();
 /* ======================================================================= erection */
 let Lcur = -1;
 function setErection(L){
@@ -1418,6 +1431,7 @@ function setErection(L){
   for (const c of clones) c.o.visible = L >= (c.a ?? -9) && L < (c.b ?? Infinity);
 }
 
+await breathe();
 /* ======================================================================= catalogue callouts */
 const labelsEl = $('labels'); let LB = [], lbStop = -1;
 function buildLabels(stop){
@@ -1440,6 +1454,7 @@ function placeLabels(show){
     ln.style.width = Math.hypot(tx, ty) + 'px'; ln.style.transform = `rotate(${Math.atan2(ty, tx)}rad)`; });
 }
 
+await breathe();
 /* ======================================================================= scroll -> camera */
 const BPc = sidePt(SIDES[0], OR, SPOT.base.t, .1), PPc = SPOT.pin.end.clone(), NPc = sidePt(SIDES[0], OR, SPOT.node.t + .22, (SPOT.node.k + 1) * LH + .3);
 const STOPS = [
@@ -1472,6 +1487,7 @@ function stopT(){
 }
 const rail = [...document.querySelectorAll('#rail a')], railStop = [1, 2, 3, 4, 5, 6, 9];
 
+await breathe();
 /* ======================================================================= frame */
 const camPos = STOPS[0].p.clone(), camTgt = STOPS[0].t.clone(), wantP = V(), wantT = V();
 let tCur = 0, time = 0, last = performance.now(), Ls = STOPS[0].L;
@@ -1550,6 +1566,7 @@ function frame(now, dtFixed){
   if (SWAP.make && (snap || moved || frameN % 30 === 0)) { swapNear(); collectHeavy(); lodHeavy(); cullFar(camPos); lastSwapCam.copy(camPos); lastSwapL = Ls; }
   // the shadows only change when the scaffold grows: redraw them in steps, not every frame
   frameN++; if (snap || (Math.abs(Ls - shadowL) > .12 && frameN - shadowF > 16)) { sun.shadow.needsUpdate = true; shadowL = Ls; shadowF = frameN; }
+  if (frameN % (small ? 4 : 2) === 0) sun.shadow.needsUpdate = true;
   // behind the content pages the plant is under a near-opaque shade: once the camera has settled, stop drawing it
   const still = Math.abs(target - tCur) < .0005;
   if (!snap && tCur > 5.95 && still && drawnStill) return;
@@ -1630,7 +1647,7 @@ function cluster(g, cast, coarse){
   const p = g.attributes.position, uv = g.attributes.uv, n = p.count, idx = g.index ? g.index.array : null;
   const map = new Map(), remap = new Uint32Array(n), sum = [], suv = [], cnt = [];
   for (let i = 0; i < n; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = Math.round(x / cell) + '_' + Math.round(y / cell) + '_' + Math.round(z / cell);
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = ((Math.round(x / cell) + 4096) * 8192 + Math.round(y / cell) + 4096) * 8192 + Math.round(z / cell) + 4096;
     let id = map.get(k); if (id === undefined) { id = cnt.length; map.set(k, id); cnt.push(0); sum.push(0, 0, 0); if (uv) suv.push(0, 0); }
     remap[i] = id; cnt[id]++; sum[id * 3] += x; sum[id * 3 + 1] += y; sum[id * 3 + 2] += z;
     if (uv) { suv[id * 2] += uv.getX(i); suv[id * 2 + 1] += uv.getY(i); }
@@ -1643,7 +1660,7 @@ function cluster(g, cast, coarse){
   o.setIndex(tris); o.computeVertexNormals(); clusterCache.set(ck, o); return o;
 }
 /* the simplified, instanced copy of a real fitting: one InstancedMesh per part, each keeping its place in the fitting */
-const FAR_CAST = {};
+const FAR_CAST = {}, farIron = () => FAR_CAST.iron || (FAR_CAST.iron = std({color: 0x55575a, roughness: .62, metalness: .45, envMapIntensity: .55}));
 function lodSet(root, coarse, cap){
   root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), parts = [];
   root.traverse(m => { if (!m.isMesh) return; for (let o = m; o && o !== root; o = o.parent) if (!o.visible) return;
@@ -1652,15 +1669,26 @@ function lodSet(root, coarse, cap){
     const geo = cluster(m.geometry, cast, coarse); if (geo.index.count < 3) return;
     parts.push({geo, mat: m.material, rel: inv.clone().multiply(m.matrixWorld), cast}); });
   // beyond 6.5 m a fitting is a few pixels: the coarse copies wear a plain cast-iron surface instead of the photo shader
-  const farMat = coarse ? (FAR_CAST.iron || (FAR_CAST.iron = std({color: 0x55575a, roughness: .62, metalness: .45, envMapIntensity: .55}))) : null;
+  const farMat = coarse ? farIron() : null;
   const meshes = parts.map(p => { const im = new THREE.InstancedMesh(p.geo, p.mat, cap); im.count = 0; im.frustumCulled = false;
     im.castShadow = false; im.receiveShadow = !coarse; scene.add(im); return im; });
   return {parts, meshes, rs: root.scale.clone(), cap};
 }
 
+/* shaders of parts that are not in the scene yet, built by the driver in the background: a part drawn before its shader
+   is ready stops the whole page until it is. Plain meshes and the instanced copies need different shaders. */
+async function precompile(roots){
+  const iron = farIron(), one = new THREE.Group(), many = new THREE.Group(), seen = new Set();
+  for (const root of roots) root.traverse(m => { if (!m.isMesh) return;
+    for (const mat of [].concat(m.material)) { const k = mat.uuid + (m.geometry.attributes.uv ? 'u' : ''); if (seen.has(k)) continue; seen.add(k);
+      const a = new THREE.Mesh(m.geometry, mat); a.castShadow = a.receiveShadow = true; one.add(a);
+      const b = new THREE.InstancedMesh(m.geometry, mat, 1); b.receiveShadow = true; many.add(b);
+      if (mat.userData.cast) many.add(new THREE.InstancedMesh(m.geometry, iron, 1)); } });
+  try { for (const g of [many, one]) await renderer.compileAsync(g, camera, scene); } catch (e) { console.warn(e); }
+}
 /* while the loader still shows: every shader, texture and simplified mesh goes to the GPU once, so nothing is compiled
    or uploaded mid-scroll (those were the jolts on the way down) */
-function warmGPU(){
+async function warmGPU(){
   // one close-up fitting of every kind made now, so the first swap-in mid-scroll needs no new shader
   const kinds = new Set(); for (const c of SWAP.list) if (!c.o && !kinds.has(c.set)) { kinds.add(c.set); c.o = SWAP.make(c); c.o.visible = c.tier === 2; heavyDirty = true; }
   collectHeavy();
@@ -1670,11 +1698,17 @@ function warmGPU(){
   for (const h of HEAVY) for (const g of [h.full, ...['f', 'c', ''].map(s => clusterCache.get(h.full.uuid + s))]) {
     if (!g || seen.has(g) || !g.index || g.index.count < 3) continue; seen.add(g);
     const m = new THREE.Mesh(g, h.m.material); m.frustumCulled = false; m.position.z = -1; m.scale.setScalar(1e-4); tmp.add(m); }
-  try { renderer.compile(scene, camera);
-    scene.traverse(o => { const ms = o.material ? [].concat(o.material) : []; for (const mt of ms) for (const k in mt) { const v = mt[k]; if (v && v.isTexture) renderer.initTexture(v); } });
-    const rt = new THREE.WebGLRenderTarget(4, 4); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); rt.dispose();
-  } catch (e) { console.warn(e); }
-  camera.remove(tmp); for (const o of culled) o.frustumCulled = true; for (const o of hidden) o.visible = false;
+  const restore = () => { camera.remove(tmp); for (const o of culled) o.frustumCulled = true; for (const o of hidden) o.visible = false; };
+  // same shaders as the real frames (drawing into an off-screen target would build a second, unused set); the page stays live while the driver works
+  let compiled; try { compiled = renderer.compileAsync(scene, camera); } catch (e) { console.warn(e); }
+  restore(); await compiled;
+  const pause = () => new Promise(r => setTimeout(r, 0)), texs = new Set();
+  scene.traverse(o => { for (const mt of o.material ? [].concat(o.material) : []) for (const k in mt) { const v = mt[k]; if (v && v.isTexture) texs.add(v); } });
+  for (const v of texs) { try { renderer.initTexture(v); } catch (e) { console.warn(e); } await pause(); }
+  // the meshes go up a few at a time, each batch drawn as a speck and covered at once by the normal frame
+  const list = [...tmp.children]; tmp.clear(); camera.add(tmp);
+  while (list.length) { tmp.add(...list.splice(0, 3)); tmp.updateMatrixWorld(true); renderer.render(scene, camera); tmp.clear(); await pause(); }
+  camera.remove(tmp);
 }
 /* first frame, then hand over to the loop; the real parts load right after */
 const MERGED = mergeStatic();
@@ -1689,7 +1723,7 @@ function start(){
   const yieldMain = () => new Promise(r => setTimeout(r, 0));
   ready.then(async () => { swapNear(); collectHeavy(); await yieldMain();
     for (const h of HEAVY) for (const lv of ['fine', false, true]) { cluster(h.full, h.cast, lv); await yieldMain(); }   // simplify every part once, early, not mid-scroll
-    warmGPU();
+    await warmGPU();
     setLoad(1); frame(performance.now(), 1 / 60);
     if (load) { load.style.opacity = 0; setTimeout(() => load.remove(), 700); } });
   if (TEST) { window.__go = t => { const i = Math.min(centers.length - 1, Math.floor(t)), y = centers[i] + (t - i) * ((centers[i + 1] ?? centers[i]) - centers[i]) - innerHeight / 2;
