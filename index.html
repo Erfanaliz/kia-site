@@ -258,7 +258,7 @@
 /* the live 3D scene starts after the page has loaded, never in competition with the first paint; on a slow link, data saver or a very low-memory phone the picture stays and the scene is not downloaded (about 5 MB) */
 (() => { const de = document.documentElement, c = navigator.connection || {}, small = Math.min(innerWidth, innerHeight) < 600, test = /[?&]test/.test(location.search);
   const slow = !test && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (small && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
-  const go = () => { warm(); return import('./home.js?v=5'); };
+  const go = () => { warm(); return import('./home.js?v=6'); };
   /* fetch the modules and the part data side by side with building the scene, instead of one after another once it is built */
   const warm = () => { const add = (rel, href, o) => { const l = document.createElement('link'); l.rel = rel; l.href = href; for (const k in o) l.setAttribute(k, o[k]); document.head.append(l); };
     for (const m of ['_lib/three/build/three.module.js', 'models.js', 'body3d.js', 'hw.js']) add('modulepreload', m);

@@ -1445,13 +1445,17 @@ function placeLabels(show){
   const w = innerWidth, h = innerHeight, mob = w < 760, list = [];
   LB.forEach(o => { o.i.obj.getWorldPosition(v3); v3.project(camera); list.push({o, x: (v3.x + 1) / 2 * w, y: (1 - v3.y) / 2 * h}); });
   list.sort((a, b) => a.y - b.y);
-  const ph = LB.some(o => o.i.img), bw = mob ? 128 : ph ? 260 : 230, gap = mob ? 40 : ph ? Math.min(96, (h - 190) / Math.max(1, list.length - 1)) : 84, n = list.length, colX = mob ? w - bw - 12 : Math.max(24, w * .04);   // on a phone the notes stand on the right, clear of the part
-  const top = mob ? 84 : Math.max(96, Math.min(h - 120 - gap * (n - 1), list.reduce((s, q) => s + q.y, 0) / Math.max(1, n) - gap * (n - 1) / 2));
-  list.forEach(({o, x, y}, k) => { const byp = top + k * gap;
+  const ph = LB.some(o => o.i.img), bw = mob ? 128 : ph ? 260 : 230, n = list.length, colX = mob ? w - bw - 12 : Math.max(24, w * .04);   // on a phone the notes stand on the right, clear of the part
+  // stacked by their real heights (a two-line name is taller), measured once per stop, width and font state
+  const hk = w + document.fonts.status; let sum = 0;
+  for (const o of LB) { if (o.hk !== hk) { o.hk = hk; o.bh = o.el.querySelector('.box').offsetHeight; } sum += o.bh; }
+  const lo = mob ? 84 : 80, room = h - 128 - lo - sum, gap = mob ? 8 : Math.max(4, Math.min(16, room / Math.max(1, n - 1))), tall = sum + gap * (n - 1);   // on a desktop clear of the menu above and the call buttons below
+  let byp = mob ? lo : Math.max(lo, Math.min(h - 128 - tall, list.reduce((s, q) => s + q.y, 0) / Math.max(1, n) - tall / 2));
+  list.forEach(({o, x, y}) => {
     o.el.style.transform = `translate(${x}px,${y}px)`;
     const b = o.el.querySelector('.box'); b.style.left = (colX - x) + 'px'; b.style.top = (byp - y) + 'px';
     const tx = (mob ? colX : colX + bw) - x, ty = byp - y + (mob ? 14 : 20), ln = o.el.querySelector('.ln');
-    ln.style.width = Math.hypot(tx, ty) + 'px'; ln.style.transform = `rotate(${Math.atan2(ty, tx)}rad)`; });
+    ln.style.width = Math.hypot(tx, ty) + 'px'; ln.style.transform = `rotate(${Math.atan2(ty, tx)}rad)`; byp += o.bh + gap; });
 }
 
 await breathe();
