@@ -419,7 +419,9 @@ footer.sheet[data-sec]::before{color:#ecebe7}footer.sheet[data-sec]{background-i
 
 /* the opening frame as a picture: the page is readable at once, the live scene fades in over it when its real parts are in */
 #poster{position:fixed;inset:0;z-index:0;display:block}
-#poster img{width:100%;height:100%;object-fit:cover;display:block}
+#poster{overflow:hidden}
+#poster img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1 + var(--sp, 0) * .6));transform-origin:50% 55%;transition:transform .25s ease-out}   /* until the live scene takes over, the picture already answers the scroll */
+@media (prefers-reduced-motion:reduce){#poster img{transform:none}}
 #scene{opacity:0;transition:opacity .9s ease}
 html.live #scene{opacity:1}
 .load{inset:auto 0 0 0;height:auto;background:none;pointer-events:none;padding:0;display:block}

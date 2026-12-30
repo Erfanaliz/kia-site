@@ -1717,13 +1717,15 @@ async function warmGPU(){
 /* first frame, then hand over to the loop; the real parts load right after */
 const MERGED = mergeStatic();
 setLoad(.6);
-const ready = loadReal().catch(e => console.error('parts failed to load', e));
+let ready;
 renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}).finally(start) : start();
 function start(){
   frame(performance.now(), 0);
   // the live scene takes over from the picture as soon as the first frame is drawn; the real castings, their simplified versions and the GPU warm-up follow in the background, a piece at a time, so the page never freezes
   const load = $('load'); setLoad(.8);
   document.documentElement.classList.add('live'); setTimeout(() => $('poster')?.remove(), 1200);
+  // only now the part data is fetched, so it never competes with the engine for the connection
+  ready = loadReal().catch(e => console.error('parts failed to load', e));
   const yieldMain = () => new Promise(r => setTimeout(r, 0));
   ready.then(async () => { swapNear(); collectHeavy(); await yieldMain();
     for (const h of HEAVY) for (const lv of ['fine', false, true]) { cluster(h.full, h.cast, lv); await yieldMain(); }   // simplify every part once, early, not mid-scroll
