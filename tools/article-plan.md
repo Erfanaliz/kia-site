@@ -44,3 +44,4 @@
 - هفتهٔ ۵ (مغزی و غلاف): article-pin-sleeve.html
 - هفتهٔ ۸ (استاندارد ۱۰۳۰۵): article-iso10305.html
 - هفتهٔ ۱۰ (نگهداری و انبارداری): article-coupler-storage.html
+- هفتهٔ ۱۱ (بازرسی پیش از نصب): article-site-inspection.html
