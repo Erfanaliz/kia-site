@@ -89,7 +89,7 @@ const P=[
  {id:'nut',name:'مهرهٔ بست',sub:'شش‌گوش M12',code:'KGC-NT',d:'M12',w:'22.5 g',line:'مهرهٔ شش‌گوش برای سفت کردن فک بست روی لوله.'},
  {id:'washer',name:'واشر',sub:'واشر تخت',code:'KGC-WS',d:'Ø24 × 3 mm',line:'زیر مهره می‌نشیند و فشار آن را روی بدنهٔ بست پخش می‌کند.'}
 ];
-const steel=new Set(['sleeve','tube','bolt','nut','washer']);
+const hw=new Set(['tube','bolt','nut','washer']);const steel=new Set(['sleeve','tube','bolt','nut','washer']);
 /* the parts a scaffolder orders with this one */
 const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],kolangi:['tierod','wingnut'],tube:['foolad','sleeve'],bolt:['nut','washer'],nut:['bolt','washer'],washer:['bolt','nut'],tierod:['wingnut','kolangi'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
 const rel=p=>`<div class="rel"><b>معمولاً همراه با</b>${REL[p.id].map(id=>{const r=P.find(x=>x.id===id);return `<a href="?p=${id}"><img src="img/${id==='pin'?'pin-h':id+'-n'}.webp?v=2" alt=""><span>${r.name}<small>${r.code}</small></span></a>`}).join('')}</div>`;
@@ -100,16 +100,16 @@ const page=p=>`<section class="page">
  <p class="line">${p.line}</p>
  <table>
   <tr><th>کد سفارش</th><td class="m">${p.code}</td></tr>
-  ${p.w?`<tr><th>ابعاد کلی</th><td class="m">${p.d}</td></tr>
+  ${hw.has(p.id)&&!p.w?`<tr><th>ابعاد</th><td class="m">${p.d}</td></tr>`:''}${p.w?`<tr><th>ابعاد کلی</th><td class="m">${p.d}</td></tr>
   <tr><th>وزن تقریبی</th><td class="m">${p.w}</td></tr>
-  <tr><th>قطر لولهٔ سازگار</th><td class="m">48.3 mm</td></tr>`:''}
+  ${hw.has(p.id)?'':'<tr><th>قطر لولهٔ سازگار</th><td class="m">48.3 mm</td></tr>'}`:''}
   <tr><th>جنس بدنه</th><td>${steel.has(p.id)?'فولاد':'چدن داکتیل (چدن نشکن)'}</td></tr>
-  ${p.w?'<tr><th>پوشش</th><td>رنگ پودری الکترواستاتیک</td></tr>':''}
-  ${['pin','base','sleeve','wingnut','jacknut','kolangi','tierod'].includes(p.id)?'':'<tr><th>پیچ و مهره</th><td>آب‌کاری‌شده</td></tr>'}
-  ${p.w?`<tr><th>استاندارد</th><td>استاندارد ملی ایران ۱۰۳۰۵${p.id==='foolad'?' · دارای علامت استاندارد':''}</td></tr>`:''}
+  ${p.w&&!hw.has(p.id)?'<tr><th>پوشش</th><td>رنگ پودری الکترواستاتیک</td></tr>':''}
+  ${['pin','base','sleeve','wingnut','jacknut','kolangi','tierod','tube','bolt','nut','washer'].includes(p.id)?'':'<tr><th>پیچ و مهره</th><td>آب‌کاری‌شده</td></tr>'}
+  ${p.w&&!hw.has(p.id)?`<tr><th>استاندارد</th><td>استاندارد ملی ایران ۱۰۳۰۵${p.id==='foolad'?' · دارای علامت استاندارد':''}</td></tr>`:''}
   ${p.id==='foolad'?'<tr><th>شمارهٔ پروانه</th><td class="m">35111470315</td></tr>':''}
  </table>
- <p class="note">${p.w?'ابعاد و وزن تقریبی است و ممکن است در تولید اندکی تفاوت داشته باشد.':'برای ابعاد، وزن و سایز رزوه با فروش تماس بگیرید.'} برای اطمینان از اصالت کالا، نشان ریخته‌شده روی بدنه${p.id==='foolad'?' و شمارهٔ پروانه':''} را در صفحهٔ «اصالت کالا» وب‌سایت بررسی کنید.</p>
+ <p class="note">${hw.has(p.id)?'برای موجودی، قیمت و مشخصات دقیق با فروش تماس بگیرید.':p.w?'ابعاد و وزن تقریبی است و ممکن است در تولید اندکی تفاوت داشته باشد.':'برای ابعاد، وزن و سایز رزوه با فروش تماس بگیرید.'}${hw.has(p.id)?'':` برای اطمینان از اصالت کالا، نشان ریخته‌شده روی بدنه${p.id==='foolad'?' و شمارهٔ پروانه':''} را در صفحهٔ «اصالت کالا» وب‌سایت بررسی کنید.`}</p>
  ${rel(p)}
  <div class="ft"><div>کارخانه: <span>021-56232898</span> · دفتر: <span>021-66670674</span> · موبایل: <span>0912 490 2558</span></div><div>هر گره، یک قول.</div></div>
 </section>`;
