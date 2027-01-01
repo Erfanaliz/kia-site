@@ -83,9 +83,9 @@ const P=[
  {id:'wingnut',name:'مهرهٔ خروسکی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-WN',line:'در قالب‌بندی بتن روی میان‌بولت بسته می‌شود؛ دو بازوی آن سفت و باز کردن سریع مهره را ممکن می‌کند.'},
  {id:'jacknut',name:'مهره جک سقفی',sub:'مهرهٔ تنظیم جک · COUBLER',code:'KGC-JN',line:'روی جک می‌نشیند و با چرخاندن آن ارتفاع جک تنظیم می‌شود.'},
  {id:'kolangi',name:'مهرهٔ کلنگی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-KN',line:'مهرهٔ دو بازویی بلند برای سفت کردن روی میلهٔ رزوه‌دار در قالب‌بندی.'},
- {id:'tierod',name:'میان‌بولت',sub:'میلهٔ رزوه‌دار قالب · COUBLER',code:'KGC-TR',line:'میلهٔ رزوه‌دار که از میان دو قالب می‌گذرد و با مهره‌های دو سر، آن‌ها را کنار هم نگه می‌دارد.'}
+ {id:'tierod',name:'میان‌بولت',sub:'قطعهٔ چدنی قالب · COUBLER',code:'KGC-TR',line:'وسط دیوار بتنی می‌ماند؛ میلهٔ رزوه‌دار از دو طرف در آن پیچ می‌شود و صفحهٔ دور آن راه نشت آب را می‌بندد.'}
 ];
-const steel=new Set(['sleeve','tierod']);
+const steel=new Set(['sleeve']);
 /* the parts a scaffolder orders with this one */
 const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],kolangi:['tierod','wingnut'],tierod:['wingnut','kolangi'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
 const rel=p=>`<div class="rel"><b>معمولاً همراه با</b>${REL[p.id].map(id=>{const r=P.find(x=>x.id===id);return `<a href="?p=${id}"><img src="img/${id==='pin'?'pin-h':id+'-n'}.webp" alt=""><span>${r.name}<small>${r.code}</small></span></a>`}).join('')}</div>`;
