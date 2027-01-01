@@ -81,11 +81,13 @@ const P=[
  {id:'base',name:'کفشک',sub:'تکیه‌گاه · COUBLER',code:'KGC-BP',w:'1.00 kg',d:'110 × 75 mm',line:'اولین قطعه روی زمین. بار هر عمود را پخش می‌کند و میلهٔ ستاره‌ای‌اش جلوی لغزیدن لوله را می‌گیرد.'},
  {id:'hinge',name:'بست دو پیچ',sub:'فک لولایی · COUBLER',code:'KGC-HL',w:'1.20 kg',d:'100 × 100 mm',line:'فک را باز کنید، روی لوله بنشانید، ببندید. بدون باز کردن کامل پیچ؛ برای برپایی سریع.'},
  {id:'wingnut',name:'مهرهٔ خروسکی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-WN',line:'در قالب‌بندی بتن روی میان‌بولت بسته می‌شود؛ دو بازوی آن سفت و باز کردن سریع مهره را ممکن می‌کند.'},
- {id:'jacknut',name:'مهره جک سقفی',sub:'مهرهٔ تنظیم جک · COUBLER',code:'KGC-JN',line:'روی جک می‌نشیند و با چرخاندن آن ارتفاع جک تنظیم می‌شود.'}
+ {id:'jacknut',name:'مهره جک سقفی',sub:'مهرهٔ تنظیم جک · COUBLER',code:'KGC-JN',line:'روی جک می‌نشیند و با چرخاندن آن ارتفاع جک تنظیم می‌شود.'},
+ {id:'kolangi',name:'مهرهٔ کلنگی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-KN',line:'مهرهٔ دو بازویی بلند برای سفت کردن روی میلهٔ رزوه‌دار در قالب‌بندی.'},
+ {id:'tierod',name:'میان‌بولت',sub:'میلهٔ رزوه‌دار قالب · COUBLER',code:'KGC-TR',line:'میلهٔ رزوه‌دار که از میان دو قالب می‌گذرد و با مهره‌های دو سر، آن‌ها را کنار هم نگه می‌دارد.'}
 ];
-const steel=new Set(['sleeve']);
+const steel=new Set(['sleeve','tierod']);
 /* the parts a scaffolder orders with this one */
-const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
+const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],kolangi:['tierod','wingnut'],tierod:['wingnut','kolangi'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
 const rel=p=>`<div class="rel"><b>معمولاً همراه با</b>${REL[p.id].map(id=>{const r=P.find(x=>x.id===id);return `<a href="?p=${id}"><img src="img/${id==='pin'?'pin-h':id+'-n'}.webp" alt=""><span>${r.name}<small>${r.code}</small></span></a>`}).join('')}</div>`;
 const page=p=>`<section class="page">
  <div class="hd"><img loading="lazy" decoding="async" width="640" height="412" src="img/kia-ink.png" alt="نشکن ریزان کیا گستر"><div class="t"><b>NASHKAN RIZAN KIA GOSTAR</b>TECHNICAL DATA SHEET</div></div>
@@ -99,7 +101,7 @@ const page=p=>`<section class="page">
   <tr><th>قطر لولهٔ سازگار</th><td class="m">48.3 mm</td></tr>`:''}
   <tr><th>جنس بدنه</th><td>${steel.has(p.id)?'فولاد':'چدن داکتیل (چدن نشکن)'}</td></tr>
   ${p.w?'<tr><th>پوشش</th><td>رنگ پودری الکترواستاتیک</td></tr>':''}
-  ${['pin','base','sleeve','wingnut','jacknut'].includes(p.id)?'':'<tr><th>پیچ و مهره</th><td>آب‌کاری‌شده</td></tr>'}
+  ${['pin','base','sleeve','wingnut','jacknut','kolangi','tierod'].includes(p.id)?'':'<tr><th>پیچ و مهره</th><td>آب‌کاری‌شده</td></tr>'}
   ${p.w?`<tr><th>استاندارد</th><td>استاندارد ملی ایران ۱۰۳۰۵${p.id==='foolad'?' · دارای علامت استاندارد':''}</td></tr>`:''}
   ${p.id==='foolad'?'<tr><th>شمارهٔ پروانه</th><td class="m">35111470315</td></tr>':''}
  </table>
