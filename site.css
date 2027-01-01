@@ -737,3 +737,10 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
 
 .still-btn{position:fixed;inset-inline:12px;inset-block-end:14px;z-index:15;margin-inline:auto;max-width:max-content;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(20,20,18,.78);color:#eee;font:inherit;font-size:13px;backdrop-filter:blur(6px)}
 .still-btn:disabled{opacity:.7}
+
+/* FAQ as a tree: topics first, questions inside */
+.faq-tree .faq-cat>summary{font-size:18px;padding:18px 0}
+.faq-tree .faq-sub{padding-inline-start:18px;border-inline-start:2px solid var(--line);margin-bottom:16px}
+.faq-tree .faq-sub details:last-child{border-bottom:0}
+.faq-tree .faq-sub summary{font-weight:500}
+.faq-tree .faq-sub details:not([open])>summary::after{content:"+"}
