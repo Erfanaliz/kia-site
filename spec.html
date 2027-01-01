@@ -83,11 +83,15 @@ const P=[
  {id:'wingnut',name:'مهرهٔ خروسکی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-WN',line:'در قالب‌بندی بتن روی میان‌بولت بسته می‌شود؛ دو بازوی آن سفت و باز کردن سریع مهره را ممکن می‌کند.'},
  {id:'jacknut',name:'مهره جک سقفی',sub:'مهرهٔ تنظیم جک · COUBLER',code:'KGC-JN',line:'روی جک می‌نشیند و با چرخاندن آن ارتفاع جک تنظیم می‌شود.'},
  {id:'kolangi',name:'مهرهٔ کلنگی',sub:'مهرهٔ قالب‌بندی · COUBLER',code:'KGC-KN',line:'مهرهٔ دو بازویی بلند برای سفت کردن روی میلهٔ رزوه‌دار در قالب‌بندی.'},
- {id:'tierod',name:'میان‌بولت',sub:'قطعهٔ چدنی قالب · COUBLER',code:'KGC-TR',line:'وسط دیوار بتنی می‌ماند؛ میلهٔ رزوه‌دار از دو طرف در آن پیچ می‌شود و صفحهٔ دور آن راه نشت آب را می‌بندد.'}
+ {id:'tierod',name:'میان‌بولت',sub:'قطعهٔ چدنی قالب · COUBLER',code:'KGC-TR',line:'وسط دیوار بتنی می‌ماند؛ میلهٔ رزوه‌دار از دو طرف در آن پیچ می‌شود و صفحهٔ دور آن راه نشت آب را می‌بندد.'},
+ {id:'tube',name:'لولهٔ داربست',sub:'لوله Ø48.3',code:'KGC-TB',d:'Ø48.3 mm',line:'لوله‌ای که بست‌ها روی آن می‌نشینند؛ عمودی، افقی و مهاربند داربست.'},
+ {id:'bolt',name:'پیچ بست',sub:'سرچکشی M12',code:'KGC-BT',d:'M12 × 60 mm',w:'55.5 g',line:'پیچ سرچکشی بست داربست؛ سر آن در بدنه قفل می‌شود و با یک آچار سفت می‌شود.'},
+ {id:'nut',name:'مهرهٔ بست',sub:'شش‌گوش M12',code:'KGC-NT',d:'M12',w:'22.5 g',line:'مهرهٔ شش‌گوش برای سفت کردن فک بست روی لوله.'},
+ {id:'washer',name:'واشر',sub:'واشر تخت',code:'KGC-WS',d:'Ø24 × 3 mm',line:'زیر مهره می‌نشیند و فشار آن را روی بدنهٔ بست پخش می‌کند.'}
 ];
-const steel=new Set(['sleeve']);
+const steel=new Set(['sleeve','tube','bolt','nut','washer']);
 /* the parts a scaffolder orders with this one */
-const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],kolangi:['tierod','wingnut'],tierod:['wingnut','kolangi'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
+const REL={foolad:['swivel','pin','base','sleeve'],coubler:['swivel','pin','base'],swivel:['foolad','coubler','pin'],hinge:['foolad','base','pin'],h:['foolad','swivel'],wingnut:['jacknut','base'],jacknut:['wingnut','base'],kolangi:['tierod','wingnut'],tube:['foolad','sleeve'],bolt:['nut','washer'],nut:['bolt','washer'],washer:['bolt','nut'],tierod:['wingnut','kolangi'],pin:['base','foolad','sleeve'],sleeve:['foolad','swivel','pin'],base:['pin','foolad']};
 const rel=p=>`<div class="rel"><b>معمولاً همراه با</b>${REL[p.id].map(id=>{const r=P.find(x=>x.id===id);return `<a href="?p=${id}"><img src="img/${id==='pin'?'pin-h':id+'-n'}.webp" alt=""><span>${r.name}<small>${r.code}</small></span></a>`}).join('')}</div>`;
 const page=p=>`<section class="page">
  <div class="hd"><img loading="lazy" decoding="async" width="640" height="412" src="img/kia-ink.png" alt="نشکن ریزان کیا گستر"><div class="t"><b>NASHKAN RIZAN KIA GOSTAR</b>TECHNICAL DATA SHEET</div></div>

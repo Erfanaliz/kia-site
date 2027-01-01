@@ -124,7 +124,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {buildFoolad, buildCoubler, buildSwivel, buildSleeve, buildHclamp, buildHinge, buildBase, buildPin, tex} from './models.js';
+import {buildFoolad, buildCoubler, buildSwivel, buildSleeve, buildHclamp, buildHinge, buildBase, buildPin, buildTube, buildBolt, buildNut, buildWasher, tex} from './models.js';
 
 const TEST = location.search.includes('test');
 const canvas = document.getElementById('c');
@@ -155,6 +155,10 @@ const DATA = [
   {id: 'pin', name: 'مغزی لوله', sub: 'اتصال طولی داخلی', line: 'داخل دو لوله‌ی عمودی می‌نشیند و آن‌ها را یکی می‌کند تا داربست بلندتر شود. طوقه‌ی میانی جای دقیق را نگه می‌دارد.', w: '0.51 kg', d: '45 × 180 mm', code: 'KGC-JP', kind: '3d'},
   {id: 'sleeve', name: 'اتصال رابط', sub: 'غلاف فولادی', line: 'دو سر لوله‌ی افقی را در امتداد هم نگه می‌دارد تا افقی‌ها بلندتر شوند، بدون افت استحکام.', w: '0.82 kg', d: '200 × 60 mm', code: 'KGC-SL', kind: '3d'},
   {id: 'base', name: 'کفشک', sub: 'تکیه‌گاه · COUBLER', line: 'اولین قطعه روی زمین. بار هر عمود را پخش می‌کند و میله‌ی ستاره‌ای‌اش جلوی لغزیدن لوله را می‌گیرد.', w: '1.00 kg', d: '110 × 75 mm', code: 'KGC-BP', kind: '3d'},
+  {id: 'tube', name: 'لولهٔ داربست', sub: 'لوله Ø48.3', line: 'لوله‌ای که بست‌ها روی آن می‌نشینند؛ عمودی، افقی و مهاربند داربست.', w: '', d: 'Ø48.3 mm', code: 'KGC-TB', mat: 'فولاد', kind: '3d'},
+  {id: 'bolt', name: 'پیچ بست', sub: 'سرچکشی M12', line: 'پیچ سرچکشی بست داربست؛ سر آن در بدنه قفل می‌شود و با یک آچار سفت می‌شود.', w: '55.5 g', d: 'M12 × 60 mm', code: 'KGC-BT', mat: 'فولاد', kind: '3d'},
+  {id: 'nut', name: 'مهرهٔ بست', sub: 'شش‌گوش M12', line: 'مهرهٔ شش‌گوش برای سفت کردن فک بست روی لوله.', w: '22.5 g', d: 'M12 × 12 mm', code: 'KGC-NT', mat: 'فولاد', kind: '3d'},
+  {id: 'washer', name: 'واشر', sub: 'واشر تخت', line: 'زیر مهره می‌نشیند و فشار آن را روی بدنهٔ بست پخش می‌کند.', w: '', d: 'Ø24 × 3 mm', code: 'KGC-WS', mat: 'فولاد', kind: '3d'},
 ];
 const COLORS = [['n', 'مشکی', '#2b2c2e'], ['b', 'آبی', '#1d4fc4'], ['r', 'قرمز', '#c4251d']];
 const SP = 250;   // spacing of the row, mm
@@ -213,7 +217,7 @@ const loadInfo = document.getElementById('load');
 let loadedN = 0;
 const place = it => { it.root.position.copy(it.home); scene.add(it.root); };
 const ready = (async () => {
-  const builders = {foolad: buildFoolad, coubler: buildCoubler, swivel: buildSwivel, sleeve: buildSleeve, h: buildHclamp, hinge: buildHinge, pin: buildPin, base: buildBase};
+  const builders = {foolad: buildFoolad, coubler: buildCoubler, swivel: buildSwivel, sleeve: buildSleeve, h: buildHclamp, hinge: buildHinge, pin: buildPin, base: buildBase, tube: buildTube, bolt: buildBolt, nut: buildNut, washer: buildWasher};
   const names = document.getElementById('names');
   const tasks = DATA.map(async (d, i) => {
     let it;
@@ -275,7 +279,7 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 /* ----------------------------------------------------------------------- panel + labels */
 const $ = id => document.getElementById(id), panel = $('panel'), chips = $('chips');
 function fillPanel(){ const it = items[focus]; if (!it) return; const d = it.d;
-  $('pCode').textContent = d.code; $('pName').textContent = d.name; $('pSub').textContent = d.sub; $('pLine').textContent = d.line; $('pW').textContent = d.w; $('pD').textContent = d.d; document.querySelectorAll('#panel dt, #panel dd').forEach((el, i) => el.hidden = !d.w && i < 4); $('pStd').textContent = d.w ? 'چدن داکتیل · استاندارد ملی' : 'چدن داکتیل'; $('pSpec').href = 'spec.html?p=' + d.id; $('pPage').href = 'product-' + d.id + '.html';
+  $('pCode').textContent = d.code; $('pName').textContent = d.name; $('pSub').textContent = d.sub; $('pLine').textContent = d.line; $('pW').textContent = d.w; $('pD').textContent = d.d; document.querySelectorAll('#panel dt, #panel dd').forEach((el, i) => el.hidden = !d.w && i < 4); $('pStd').textContent = d.mat || (d.w ? 'چدن داکتیل · استاندارد ملی' : 'چدن داکتیل'); document.querySelectorAll('#panel dt, #panel dd').forEach((el, i) => { if (d.mat && i < 2) el.hidden = !d.w; }); $('pSpec').href = 'spec.html?p=' + d.id; $('pPage').href = 'product-' + d.id + '.html';
   chips.hidden = true; chips.querySelectorAll('button').forEach(b => b.remove());
   if (d.colors) COLORS.forEach(([k, n, c]) => { const b = document.createElement('button'); b.style.background = c; b.title = n; b.setAttribute('aria-label', 'رنگ ' + n);
     b.setAttribute('aria-pressed', it.color === k); b.onclick = () => { it.color = k; it.setColor(k); chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; chips.appendChild(b); });

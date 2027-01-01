@@ -250,3 +250,31 @@ export async function buildHinge(){
   open(0);
   return {root: shade(root), info, open, size: 160, openScale: 1, parts};
 }
+
+/* ======================================================================= scaffold tube and coupler hardware,
+   the same bolt, nut and washer that sit on the couplers above */
+function loose(obj, size, rx, ry, info){
+  const root = new THREE.Group(), pose = new THREE.Group(); root.add(pose); pose.add(obj);
+  obj.position.sub(new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3()));
+  const marks = info.map(([x, y, z, t, d]) => ({obj: anchor(pose, x, y, z), t, d}));
+  const open = e => { pose.rotation.x = rx + .15 * e; pose.rotation.y = ry - .45 * e; };
+  open(0);
+  return {root: shade(root), info: marks, open, size, openScale: 1};
+}
+export async function buildTube(){
+  const m = new THREE.MeshStandardMaterial({color: 0x6f7377, roughness: .5, metalness: .7, envMapIntensity: .55}), g = new THREE.Group();
+  const p = hollowPipe(260, m); p.rotation.z = Math.PI / 2; g.add(p);
+  return loose(g, 250, .32, -.6, [[0, 24, 0, 'لولهٔ Ø48.3', 'لولهٔ استاندارد داربست؛ بست‌های ما برای همین قطر ساخته شده‌اند.']]);
+}
+export async function buildBolt(){
+  const g = new THREE.Group(), b = bolt(); b.rotation.z = -Math.PI / 2.6; g.add(b);
+  return loose(g, 100, .25, .5, [[0, 0, 0, 'پیچ سرچکشی M12', 'طول زیر سر ۶۰ میلی‌متر، سر آن در بدنهٔ بست قفل می‌شود.']]);
+}
+export async function buildNut(){
+  const g = new THREE.Group(); g.add(nut());
+  return loose(g, 44, .75, .35, [[0, 8, 0, 'مهرهٔ M12', 'شش‌گوش، ارتفاع ۱۲ میلی‌متر.']]);
+}
+export async function buildWasher(){
+  const g = new THREE.Group(); g.add(washer());
+  return loose(g, 44, .95, .3, [[10, 2, 0, 'واشر', 'قطر ۲۴، سوراخ ۱۲، ضخامت ۳ میلی‌متر.']]);
+}
