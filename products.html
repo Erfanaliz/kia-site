@@ -6,12 +6,12 @@
 <title>محصولات: بست و اتصالات داربست چدن داکتیل | نشکن ریزان کیا گستر</title>
 <link rel="canonical" href="https://nashkanbast.com/products.html">
 <meta property="og:url" content="https://nashkanbast.com/products.html">
-<meta name="description" content="همهٔ بست‌ها و اتصالات داربست نشکن ریزان کیا گستر به‌صورت سه‌بعدی: فولاد بست علیزاده، بست ثابت و گردان، بست دوپیچ، آهنگیر، مغزی لوله، اتصال رابط و کفشک.">
+<meta name="description" content="همهٔ بست‌ها و اتصالات داربست نشکن ریزان کیا گستر به‌صورت سه‌بعدی: فولاد بست علیزاده، بست ثابت و گردان، بست دوپیچ، آهنگیر، مغزی لوله، اتصال رابط، کفشک، مهرهٔ خروسکی و مهره جک.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="نشکن ریزان کیا گستر">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="محصولات: بست و اتصالات داربست چدن داکتیل | نشکن ریزان کیا گستر">
-<meta property="og:description" content="همهٔ بست‌ها و اتصالات داربست نشکن ریزان کیا گستر به‌صورت سه‌بعدی: فولاد بست علیزاده، بست ثابت و گردان، بست دوپیچ، آهنگیر، مغزی لوله، اتصال رابط و کفشک.">
+<meta property="og:description" content="همهٔ بست‌ها و اتصالات داربست نشکن ریزان کیا گستر به‌صورت سه‌بعدی: فولاد بست علیزاده، بست ثابت و گردان، بست دوپیچ، آهنگیر، مغزی لوله، اتصال رابط، کفشک، مهرهٔ خروسکی و مهره جک.">
 <meta property="og:image" content="https://nashkanbast.com/img/foolad-n.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,7 +104,7 @@ dt{color:var(--mute)} dd{margin:0} dd.m{font-family:var(--mono);direction:ltr;te
   <h2 id="pName"></h2>
   <span class="sub" id="pSub"></span>
   <p id="pLine"></p>
-  <dl><dt>وزن</dt><dd class="m" id="pW"></dd><dt>ابعاد</dt><dd class="m" id="pD"></dd><dt>جنس</dt><dd>چدن داکتیل · استاندارد ملی</dd></dl>
+  <dl><dt>وزن</dt><dd class="m" id="pW"></dd><dt>ابعاد</dt><dd class="m" id="pD"></dd><dt>جنس</dt><dd id="pStd">چدن داکتیل · استاندارد ملی</dd></dl>
   <div class="chips" id="chips" hidden><span>رنگ:</span></div>
   <div class="prog"><i id="prog"></i></div>
   <a class="pp-go" id="pPage" href="products.html">صفحهٔ محصول و استعلام قیمت ←</a>
@@ -155,6 +155,8 @@ const DATA = [
   {id: 'pin', name: 'مغزی لوله', sub: 'اتصال طولی داخلی', line: 'داخل دو لوله‌ی عمودی می‌نشیند و آن‌ها را یکی می‌کند تا داربست بلندتر شود. طوقه‌ی میانی جای دقیق را نگه می‌دارد.', w: '0.51 kg', d: '45 × 180 mm', code: 'KGC-JP', kind: '3d'},
   {id: 'sleeve', name: 'اتصال رابط', sub: 'غلاف فولادی', line: 'دو سر لوله‌ی افقی را در امتداد هم نگه می‌دارد تا افقی‌ها بلندتر شوند، بدون افت استحکام.', w: '0.82 kg', d: '200 × 60 mm', code: 'KGC-SL', kind: '3d'},
   {id: 'base', name: 'کفشک', sub: 'تکیه‌گاه · COUBLER', line: 'اولین قطعه روی زمین. بار هر عمود را پخش می‌کند و میله‌ی ستاره‌ای‌اش جلوی لغزیدن لوله را می‌گیرد.', w: '1.00 kg', d: '110 × 75 mm', code: 'KGC-BP', kind: '3d'},
+  {id: 'wingnut', name: 'مهرهٔ خروسکی', sub: 'مهرهٔ قالب‌بندی · COUBLER', line: 'در قالب‌بندی بتن روی میان‌بولت بسته می‌شود؛ دو بازوی آن سفت و باز کردن سریع مهره را ممکن می‌کند.', w: '', d: '', code: 'KGC-WN', kind: 'photo', mm: 105, pts: [[.45, .5, 'بدنه', 'چدن داکتیل با نشان COUBLER'], [.82, .1, 'بازوها', 'دو بازوی قلاب‌دار برای چرخاندن مهره']]},
+  {id: 'jacknut', name: 'مهره جک', sub: 'مهرهٔ تنظیم جک · COUBLER', line: 'روی جک می‌نشیند و با چرخاندن آن ارتفاع جک تنظیم می‌شود.', w: '', d: '', code: 'KGC-JN', kind: 'photo', mm: 190, pts: [[.5, .45, 'بدنه', 'چدن داکتیل با نشان COUBLER'], [.09, .45, 'گوشواره', 'حلقهٔ کوچک کنار بدنه'], [.93, .52, 'زبانه', 'زبانهٔ گرد روبه‌روی گوشواره']]},
 ];
 const COLORS = [['n', 'مشکی', '#2b2c2e'], ['b', 'آبی', '#1d4fc4'], ['r', 'قرمز', '#c4251d']];
 const SP = 250;   // spacing of the row, mm
@@ -238,7 +240,7 @@ const ready = (async () => {
 })();
 
 /* ----------------------------------------------------------------------- input */
-let py = .5, pyT = .5, px = 1 - 3 / 7, pxT = 1 - 3 / 7, hovered = null, focus = 3,   /* the row opens centred on Foolad Bast */ dragging = false, dragX = 0, dragY = 0, yawD = 0, pitchD = 0, vYaw = 0, vPitch = 0, moved = 0;
+let py = .5, pyT = .5, px = 1 - 3 / (DATA.length - 1), pxT = px, hovered = null, focus = 3,   /* the row opens centred on Foolad Bast */ dragging = false, dragX = 0, dragY = 0, yawD = 0, pitchD = 0, vYaw = 0, vPitch = 0, moved = 0;
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(cx, cy){ ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   const h = ray.intersectObjects(items.filter(Boolean).map(i => i.hit), false)[0]; return h ? h.object.userData.it : null; }
@@ -275,9 +277,9 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 /* ----------------------------------------------------------------------- panel + labels */
 const $ = id => document.getElementById(id), panel = $('panel'), chips = $('chips');
 function fillPanel(){ const it = items[focus]; if (!it) return; const d = it.d;
-  $('pCode').textContent = d.code; $('pName').textContent = d.name; $('pSub').textContent = d.sub; $('pLine').textContent = d.line; $('pW').textContent = d.w; $('pD').textContent = d.d; $('pSpec').href = 'spec.html?p=' + d.id; $('pPage').href = 'product-' + d.id + '.html';
+  $('pCode').textContent = d.code; $('pName').textContent = d.name; $('pSub').textContent = d.sub; $('pLine').textContent = d.line; $('pW').textContent = d.w; $('pD').textContent = d.d; document.querySelectorAll('#panel dt, #panel dd').forEach((el, i) => el.hidden = !d.w && i < 4); $('pStd').textContent = d.w ? 'چدن داکتیل · استاندارد ملی' : 'چدن داکتیل'; $('pSpec').href = 'spec.html?p=' + d.id; $('pPage').href = 'product-' + d.id + '.html';
   chips.hidden = true; chips.querySelectorAll('button').forEach(b => b.remove());
-  if (d.kind === 'photo') COLORS.forEach(([k, n, c]) => { const b = document.createElement('button'); b.style.background = c; b.title = n; b.setAttribute('aria-label', 'رنگ ' + n);
+  if (d.colors) COLORS.forEach(([k, n, c]) => { const b = document.createElement('button'); b.style.background = c; b.title = n; b.setAttribute('aria-label', 'رنگ ' + n);
     b.setAttribute('aria-pressed', it.color === k); b.onclick = () => { it.color = k; it.setColor(k); chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; chips.appendChild(b); });
   buildLabels();
 }
