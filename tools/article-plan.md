@@ -45,3 +45,4 @@
 - هفتهٔ ۸ (استاندارد ۱۰۳۰۵): article-iso10305.html
 - هفتهٔ ۱۰ (نگهداری و انبارداری): article-coupler-storage.html
 - هفتهٔ ۱۱ (بازرسی پیش از نصب): article-site-inspection.html
+- هفتهٔ ۱۲ (جنس بست): article-ductile-vs-pressed.html
