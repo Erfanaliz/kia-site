@@ -744,3 +744,13 @@ footer.sheet[data-sec]::before{color:var(--ink2)}
 .faq-tree .faq-sub details:last-child{border-bottom:0}
 .faq-tree .faq-sub summary{font-weight:500}
 .faq-tree .faq-sub details:not([open])>summary::after{content:"+"}
+
+/* online tools */
+.tool-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px}
+.tool-tabs a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:inset 0 -2px 0 transparent}
+.tool-tabs a b{font-size:15px}.tool-tabs a small{font-size:12px;color:var(--mute);line-height:1.7}
+.tool-tabs a:hover{background:#3b3732}.tool-tabs a[aria-current]{background:#3b3732;box-shadow:inset 0 -2px 0 var(--accent)}.tool-tabs a[aria-current] b{color:var(--accent)}
+.tool-set{display:grid;gap:16px}.tool-set[hidden],.calc-note[hidden]{display:none}
+.calc-in input[type=number]{width:100px}.calc-out .spec td{direction:rtl;font-family:var(--body);white-space:nowrap}.calc-out .spec td small{display:block;font-size:12px;color:var(--mute);white-space:normal}.calc-out .spec th small{font-family:var(--body);font-size:12px}
+.calc-sum b{font-family:var(--body)}
+@media (max-width:900px){.tool-tabs{grid-template-columns:1fr 1fr}.tool-tabs a:first-child{grid-column:1/-1}}

@@ -34,7 +34,7 @@
 - [همهٔ تجهیزات داربست](https://nashkanbast.com/scaffold.html)
 - [نمایش سه‌بعدی بست‌ها](https://nashkanbast.com/products.html)
 - [استعلام اصالت کالا](https://nashkanbast.com/verify.html)
-- [ماشین‌حساب تعداد بست داربست](https://nashkanbast.com/calc.html)
+- [ابزار آنلاین: تعداد بست، لوله، سرجک و جک سقفی، مساحت نما، وزن](https://nashkanbast.com/calc.html)
 - [مدارک و استاندارد](https://nashkanbast.com/docs.html)
 - [مقاله‌ها](https://nashkanbast.com/articles.html)
 - [ایران‌بست چیست؟ (ایران‌بست ما)](https://nashkanbast.com/article-iranbast.html)

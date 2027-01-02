@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ماشین‌حساب تعداد بست داربست | نشکن ریزان کیا گستر</title>
+<title>ابزار آنلاین داربست: محاسبهٔ بست، لوله، سرجک و وزن | نشکن ریزان کیا گستر</title>
 <link rel="canonical" href="https://nashkanbast.com/calc.html">
 <meta property="og:url" content="https://nashkanbast.com/calc.html">
-<meta name="description" content="طول و ارتفاع داربست را بدهید و تعداد تقریبی هر بست و اتصال را بگیرید؛ فهرست را با یک دکمه برای استعلام قیمت بفرستید.">
+<meta name="description" content="ماشین‌حساب‌های آنلاین داربست: تعداد بست، تعداد لوله، تعداد سرجک و جک سقفی، مساحت و محیط نما، و وزن لوله و بست؛ همراه با فرمول‌ها.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="نشکن ریزان کیا گستر">
 <meta property="og:locale" content="fa_IR">
-<meta property="og:title" content="ماشین‌حساب تعداد بست داربست | نشکن ریزان کیا گستر">
-<meta property="og:description" content="طول و ارتفاع داربست را بدهید و تعداد تقریبی هر بست و اتصال را بگیرید؛ فهرست را با یک دکمه برای استعلام قیمت بفرستید.">
+<meta property="og:title" content="ابزار آنلاین داربست: محاسبهٔ بست، لوله، سرجک و وزن | نشکن ریزان کیا گستر">
+<meta property="og:description" content="ماشین‌حساب‌های آنلاین داربست: تعداد بست، تعداد لوله، تعداد سرجک و جک سقفی، مساحت و محیط نما، و وزن لوله و بست؛ همراه با فرمول‌ها.">
 <meta property="og:image" content="https://nashkanbast.com/img/scene-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2926">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <style>body.page .sheet{opacity:1!important;visibility:visible!important}body.page main{padding-top:84px}</style>
 </head>
 <body class="page sheets">
@@ -30,7 +30,7 @@
     <a href="formwork.html">قالب بتن</a>
     <a href="docs.html">مدارک</a>
     <a href="articles.html">مقالات</a>
-    <a href="calc.html" aria-current="page">ماشین‌حساب</a>
+    <a href="calc.html" aria-current="page">ابزار آنلاین</a>
     <a href="verify.html">اصالت کالا</a>
     <a href="about.html">درباره ما</a>
     <a href="#contact">تماس</a>
@@ -39,30 +39,74 @@
   </nav>
 </header>
 <main>
-  <section class="sheet solid" id="calc" data-sec="۰۱" data-sec-t="برآورد سفارش" data-sec-c="ORDER ESTIMATE">
+  <section class="sheet solid" id="tools" data-sec="۰۱" data-sec-t="ابزار آنلاین" data-sec-c="ONLINE TOOLS">
     <div class="head">
-      <div class="k">ماشین‌حساب سفارش</div>
-      <h1>ابعاد داربست را بدهید، فهرست بست‌ها را بگیرید</h1>
-      <p>برای داربست نمای لوله و بست، طول و ارتفاع را وارد کنید تا تعداد تقریبی هر قطعه را ببینید و همین فهرست را با یک دکمه برای استعلام قیمت بفرستید.</p>
+      <div class="k">ابزار آنلاین</div>
+      <h1>اندازه‌ها را بدهید، تعداد را بگیرید</h1>
+      <p>ابزار را انتخاب کنید و اندازه‌ها را وارد کنید. نتیجه را می‌توانید با یک دکمه برای استعلام قیمت بفرستید.</p>
     </div>
+    <nav class="tool-tabs" aria-label="ابزارها"><a href="#bast" aria-current="true"><b>تعداد بست</b><small>بست، مغزی، رابط و کفشک</small></a><a href="#lule"><b>تعداد لوله</b><small>متر و شاخهٔ ۶ متری</small></a><a href="#jack"><b>سرجک و جک سقفی</b><small>از روی مساحت سقف</small></a><a href="#masahat"><b>مساحت و محیط</b><small>متراژ نما و داربست</small></a><a href="#vazn"><b>وزن بار</b><small>لوله و بست</small></a></nav>
     <div class="calc">
       <form id="cf" class="calc-in">
-        <label>طول داربست <span><input id="cL" type="number" min="2" max="2000" value="30" inputmode="numeric"> متر</span></label>
-        <label>ارتفاع داربست <span><input id="cH" type="number" min="2" max="200" value="20" inputmode="numeric"> متر</span></label>
+        <div class="tool-set" data-for="bast lule">
+        <label>طول داربست <span><input id="cL" type="number" min="2" max="2000" step="any" value="30" inputmode="decimal"> متر</span></label>
+        <label>ارتفاع داربست <span><input id="cH" type="number" min="2" max="200" step="any" value="20" inputmode="decimal"> متر</span></label>
         <label>تعداد ردیف پایه <span><select id="cR"><option value="2" selected>دو ردیفه (معمول)</option><option value="1">یک ردیفه</option></select></span></label>
+        <label>فاصلهٔ پایه‌ها <span><select id="cBay"><option value="1.5">۱٫۵ متر</option><option value="2" selected>۲ متر</option><option value="2.5">۲٫۵ متر</option></select></span></label>
+        <label>ارتفاع هر طبقهٔ داربست <span><select id="cLift"><option value="1.5">۱٫۵ متر</option><option value="1.8">۱٫۸ متر</option><option value="2" selected>۲ متر</option></select></span></label>
+        <label>نردهٔ حفاظتی <span><select id="cG"><option value="top" selected>فقط سکوی آخر</option><option value="all">همهٔ طبقه‌ها</option></select></span></label>
+        <div class="tool-set" data-for="lule">
+        <label>عرض داربست <span><input id="cWd" type="number" min="0.5" max="3" step="any" value="1.2" inputmode="decimal"> متر</span></label>
+        <label>ضخامت لوله <span><select id="cTh"><option value="2">۲ میلی‌متر</option><option value="2.5">۲٫۵ میلی‌متر</option><option value="3" selected>۳ میلی‌متر</option><option value="3.2">۳٫۲ میلی‌متر</option><option value="4">۴ میلی‌متر</option></select></span></label>
+        </div>
         <label class="chk"><input id="cB" type="checkbox" checked> مهاربند عرضی در خط‌های پایهٔ یک‌درمیان (داربست دوردیفه)</label>
         <label class="chk"><input id="cT" type="checkbox"> مهار به سازهٔ فولادی (بست آهنگیر)</label>
-        <label class="chk"><input id="cS" type="checkbox" checked> ۵٪ قطعهٔ اضافه برای جایگزینی</label>
-        <p class="calc-warn" id="cWarn" role="status" hidden></p>
-        <p class="calc-note">بست‌ها گونی‌ای فروخته می‌شوند: هر گونی ۲۰ عدد بست و حداقل سفارش یک گونی است. فرض‌ها: دهانهٔ ۲ متر، ارتفاع طبقهٔ داربست ۲ متر، لولهٔ ۶ متری؛ پایه‌ها ۱ متر بالاتر از سکوی آخر برای نرده؛ دو ردیف نردهٔ حفاظتی در سکوی بالا؛ بادبند نما در هر ۵ دهانه؛ مهار هر ۴ متر در طول و ارتفاع، هر مهار با ۲ بست آهنگیر و بست‌های ثابتِ اتصال لولهٔ مهار به داربست. عددها تخمینی‌اند؛ طرح نهایی داربست را مهندس ایمنی تأیید کند.</p>
+        <label class="chk"><input id="cS" type="checkbox" checked> ۵٪ اضافه برای جایگزینی</label>
+        </div>
+        <div class="tool-set" data-for="jack" hidden>
+        <label>اندازهٔ سقف <span><select id="jM"><option value="dim" selected>طول و عرض</option><option value="area">مساحت</option></select></span></label>
+        <div class="tool-set" data-jm="dim"><label>طول سقف <span><input id="jL" type="number" min="1" max="500" step="any" value="12" inputmode="decimal"> متر</span></label><label>عرض سقف <span><input id="jW" type="number" min="1" max="500" step="any" value="10" inputmode="decimal"> متر</span></label></div>
+        <div class="tool-set" data-jm="area" hidden><label>مساحت سقف <span><input id="jA" type="number" min="1" max="100000" step="any" value="120" inputmode="decimal"> متر مربع</span></label></div>
+        <label>ضخامت بتن سقف <span><input id="jT" type="number" min="5" max="60" step="any" value="15" inputmode="decimal"> سانتی‌متر</span></label>
+        <label>فاصلهٔ جک‌ها در طول <span><input id="jX" type="number" min="40" max="150" step="any" value="90" inputmode="decimal"> سانتی‌متر</span></label>
+        <label>فاصلهٔ جک‌ها در عرض <span><input id="jY" type="number" min="40" max="150" step="any" value="90" inputmode="decimal"> سانتی‌متر</span></label>
+        <label class="chk"><input id="jS" type="checkbox" checked> ۱۰٪ اضافه برای ذخیره</label>
+        </div>
+        <div class="tool-set" data-for="masahat" hidden>
+        <label>طول ساختمان <span><input id="bL" type="number" min="1" max="1000" step="any" value="20" inputmode="decimal"> متر</span></label>
+        <label>عرض ساختمان <span><input id="bW" type="number" min="1" max="1000" step="any" value="12" inputmode="decimal"> متر</span></label>
+        <label>ارتفاع ساختمان <span><input id="bH" type="number" min="2" max="200" step="any" value="15" inputmode="decimal"> متر</span></label>
+        <label>داربست کدام نماها <span><select id="bS"><option value="all" selected>دورتادور</option><option value="long">دو نمای طولی</option><option value="one">یک نمای طولی</option></select></span></label>
+        <div class="btns"><button class="btn pri" type="button" data-send="bast">تعداد بست برای همین اندازه</button><button class="btn sec" type="button" data-send="lule">تعداد لوله</button></div>
+        </div>
+        <div class="tool-set" data-for="vazn" hidden>
+        <label>قطر لوله <span><input id="wD" type="number" min="10" max="300" step="any" value="48.3" inputmode="decimal"> میلی‌متر</span></label>
+        <label>ضخامت لوله <span><input id="wT" type="number" min="1" max="20" step="any" value="3" inputmode="decimal"> میلی‌متر</span></label>
+        <label>طول هر شاخه <span><input id="wL" type="number" min="0.5" max="12" step="any" value="6" inputmode="decimal"> متر</span></label>
+        <label>تعداد شاخه <span><input id="wN" type="number" min="0" max="100000" step="1" value="100" inputmode="decimal"> شاخه</span></label>
+        <label>نوع بست <span><select id="wK"><option value="foolad" selected>فولاد بست</option><option value="coubler">بست ثابت COUBLER</option><option value="swivel">بست گردان</option><option value="hinge">بست دو پیچ</option><option value="h">بست آهنگیر (H)</option><option value="pin">مغزی لوله</option><option value="sleeve">اتصال رابط</option><option value="base">کفشک</option></select></span></label>
+        <label>تعداد بست <span><input id="wC" type="number" min="0" max="100000" step="1" value="200" inputmode="decimal"> عدد</span></label>
+        </div>
+        <p class="calc-warn" id="tWarn" role="status" hidden></p>
+        <p class="calc-note" data-for="bast lule">عددها تخمینی‌اند. طرح نهایی داربست را مهندس ایمنی تأیید کند. بست‌ها گونی‌ای فروخته می‌شوند: هر گونی ۲۰ عدد و حداقل سفارش یک گونی.</p>
+        <p class="calc-note" data-for="jack" hidden>با تغییر ضخامت سقف، فاصلهٔ پیشنهادی جک‌ها عوض می‌شود. فاصلهٔ نهایی را مهندس ناظر یا طراح قالب تعیین کند و ظرفیت جک را با بار هر جک مقایسه کند. جک‌های زیر تیرها در این عدد نیست.</p>
+        <p class="calc-note" data-for="masahat" hidden>در حالت دورتادور، طول ردیف بیرونی داربست حساب می‌شود: ۳۰ سانتی‌متر فاصله از دیوار و ۱٫۲ متر عرض داربست در هر گوشه. پنجره‌ها و بازشوها کم نشده‌اند.</p>
+        <p class="calc-note" data-for="vazn" hidden>وزن لوله برای فولاد با چگالی ۷۸۵۰ کیلوگرم بر متر مکعب است. وزن بست‌ها تقریبی است.</p>
       </form>
-      <div class="calc-out">
+      <div class="calc-out" aria-live="polite">
         <table class="spec" id="ct"><tbody></tbody></table>
-        <div class="calc-sum"><span>جمع اقلام</span><b id="cSum">—</b></div>
-        <div class="btns"><a class="btn pri" id="cWa" href="#" target="_blank" rel="noopener">ارسال فهرست در واتس‌اپ</a><a class="btn sec" id="cCopy" href="#">کپی فهرست</a><a class="btn sec" href="tel:+982156232898">تماس</a></div>
+        <div class="calc-sum"><span id="cSumK">جمع</span><b id="cSum">—</b></div>
+        <div class="btns"><a class="btn pri" id="cWa" href="#" target="_blank" rel="noopener">ارسال در واتس‌اپ</a><a class="btn sec" id="cCopy" href="#">کپی فهرست</a><a class="btn sec" href="tel:+982156232898">تماس</a></div>
       </div>
     </div>
   </section>
+  <section class="sheet solid rel-sec" id="formulas"><div class="pp-read"><h2>فرمول‌ها</h2><div class="pp-faq">
+    <details><summary>تعداد بست داربست چطور حساب می‌شود؟</summary><p>تعداد خط پایه = طول ÷ فاصلهٔ پایه‌ها + ۱. تعداد طبقه = ارتفاع ÷ ارتفاع هر طبقه. در داربست دوردیفه، هر خط پایه در هر طبقه ۴ بست ثابت می‌خواهد: دو بست برای لولهٔ طولی و دو بست برای لولهٔ عرضی. هر ردیف نرده روی هر خط پایه یک بست ثابت و هر بادبند دو بست گردان دارد. بادبند نما در هر ۵ دهانه حساب شده است. مهار به سازهٔ فولادی هر ۴ متر در طول و ارتفاع است و هر مهار دو بست آهنگیر می‌خواهد.</p></details>
+    <details><summary>تعداد لولهٔ داربست چطور حساب می‌شود؟</summary><p>طول همهٔ لوله‌ها جمع می‌شود: پایه‌ها (تا ۱ متر بالاتر از سکوی آخر)، لوله‌های طولی، لوله‌های عرضی، نرده و بادبند. عدد نهایی با ۵٪ اضافه بر ۶ تقسیم می‌شود تا تعداد شاخهٔ ۶ متری به دست بیاید. برای لوله‌های عرضی و بادبندها ۳۰ سانتی‌متر لولهٔ اضافه بیرون از بست‌ها در نظر گرفته شده است.</p></details>
+    <details><summary>تعداد سرجک و جک سقفی چطور حساب می‌شود؟</summary><p>تعداد جک = مساحت سقف ÷ (فاصلهٔ طولی × فاصلهٔ عرضی جک‌ها)، به‌اضافهٔ ۱۰٪ ذخیره. هر جک یک سرجک دارد. فاصلهٔ پیشنهادی ابزار برای سقف تا ۱۰ سانتی‌متر ۱۱۰، تا ۱۵ سانتی‌متر ۹۰ و برای سقف ضخیم‌تر ۶۵ سانتی‌متر است. بار هر جک = (ضخامت بتن × ۲۵۰۰ + ۳۰۰ کیلوگرم برای قالب و نفرات، و دست‌کم ۴۹۰ کیلوگرم بر متر مربع) × سطح سهم هر جک.</p></details>
+    <details><summary>متراژ داربست نما چطور حساب می‌شود؟</summary><p>متراژ داربست = طول نما × ارتفاع. برای دورتادور ساختمان، به‌جای طول نما محیط را بگذارید: محیط = ۲ × (طول + عرض).</p></details>
+    <details><summary>وزن لولهٔ داربست چطور حساب می‌شود؟</summary><p>وزن هر متر لولهٔ فولادی به کیلوگرم = (قطر − ضخامت) × ضخامت × ۰٫۰۲۴۶۶، با قطر و ضخامت به میلی‌متر.</p></details>
+  </div></div></section>
   <section class="sheet solid rel-sec"><div class="pp-read"><h2>بیشتر ببینید</h2><ul class="pp-uses"><li><a href="article-light-heavy-coupler.html">بست داربست سبک یا سنگین؟ وزن بست چه چیزی را نشان می‌دهد</a></li><li><a href="article-coupler-types.html">بست چهارپیچ ثابت، گردان و دو پیچ؛ تفاوت و راهنمای انتخاب</a></li><li><a href="article-coupler-price.html">قیمت بست داربست به چه چیزهایی بستگی دارد؟</a></li><li><a href="product-foolad.html">بست چهارپیچ ثابت «فولاد بست علیزاده»</a></li><li><a href="scaffold.html">همهٔ محصولات بست و اتصالات داربست</a></li></ul></div></section>
 
   <footer class="sheet" id="contact" data-stop data-sec="۰۲" data-sec-t="تماس" data-sec-c="SALES · ORDERS">
@@ -87,54 +131,13 @@
     <nav class="fmap" aria-label="نقشهٔ سایت">
       <div><b>تجهیزات داربست</b><a href="product-foolad.html">فولاد بست</a><a href="product-coubler.html">بست ثابت</a><a href="product-swivel.html">بست گردان</a><a href="product-hinge.html">بست دوپیچ</a><a href="product-h.html">بست آهنگیر</a><a href="product-pin.html">مغزی لوله</a><a href="product-sleeve.html">اتصال رابط</a><a href="product-base.html">کفشک</a><a href="product-tube.html">لولهٔ داربست</a><a href="product-bolt.html">پیچ بست</a><a href="product-nut.html">مهرهٔ بست</a><a href="product-washer.html">واشر</a><a href="scaffold.html">همهٔ تجهیزات داربست</a><b style="margin-top:16px">تجهیزات قالب بتن</b><a href="product-wingnut.html">مهرهٔ خروسکی</a><a href="product-jacknut.html">مهره جک سقفی</a><a href="product-kolangi.html">مهرهٔ کلنگی</a><a href="product-tierod.html">میان‌بولت</a><a href="formwork.html">همهٔ تجهیزات قالب</a></div>
       <div><b>شرکت</b><a href="about.html">درباره ما</a><a href="about.html#films">کارخانه و فیلم تولید</a><a href="about.html#quality">کنترل کیفیت</a><a href="docs.html">مدارک و گواهی‌ها</a><a href="verify.html">اصالت کالا</a></div>
-      <div><b>منابع</b><a href="downloads.html">مرکز دانلود</a><a href="spec.html?p=all">برگه‌های مشخصات</a><a href="articles.html">مقالات</a><a href="calc.html">ماشین‌حساب سفارش</a></div>
+      <div><b>منابع</b><a href="downloads.html">مرکز دانلود</a><a href="spec.html?p=all">برگه‌های مشخصات</a><a href="articles.html">مقالات</a><a href="calc.html">ابزار آنلاین</a></div>
       <div><b>زبان‌ها</b><a href="index.html">فارسی</a><a href="en.html" lang="en">English</a><a href="ar.html" lang="ar">العربية</a></div>
     </nav>
     <div class="legal"><span>© ۱۴۰۵ نشکن ریزان کیا گستر · شرکت سهامی خاص</span><span>شمارهٔ ثبت ۶۴۹۰۴۸ · شناسهٔ ملی ۱۴۰۱۴۳۲۵۵۵۴</span><span>تولیدکنندهٔ انواع بست داربست از چدن نشکن</span></div>
   </footer>
 </main>
-<script>
-/* order estimate for a tube-and-clamp facade scaffold: 2 m bays, 2 m lifts, 6 m tubes, bracing every 5 bays */
-(() => { const $ = id => document.getElementById(id); if (!$('cf')) return;
-  const fa = n => n.toLocaleString('fa-IR'), WA = '989056724097';
-  const ITEMS = [['foolad', 'بست چهارپیچ ثابت · فولاد بست', 'KGC-04B'], ['swivel', 'بست چهارپیچ گردان', 'KGC-04S'],
-    ['pin', 'مغزی لوله', 'KGC-JP'], ['sleeve', 'اتصال رابط', 'KGC-SL'], ['base', 'کفشک داربست', 'KGC-BP'], ['h', 'بست آهنگیر (H)', 'KGC-BR']];
-  let list = [];
-  const calc = () => {
-    /* read a field, keep it inside its min/max and say so when it had to be changed */
-    const warn = [];
-    const num = (el, name) => { const min = +el.min, max = +el.max, raw = el.value.trim(), v = +raw;
-      if (raw === '' || !isFinite(v)) { warn.push(`${name} وارد نشده؛ ${fa(min)} متر در نظر گرفته شد.`); return min; }
-      if (v < min) { warn.push(`${name} کمتر از ${fa(min)} متر است؛ ${fa(min)} متر در نظر گرفته شد.`); return min; }
-      if (v > max) { warn.push(`${name} بیشتر از ${fa(max)} متر است؛ ${fa(max)} متر در نظر گرفته شد.`); return max; }
-      return v; };
-    const L = num($('cL'), 'طول'), H = num($('cH'), 'ارتفاع'), rows = +$('cR').value, spare = $('cS').checked ? 1.05 : 1;
-    $('cWarn').hidden = !warn.length; $('cWarn').textContent = warn.join(' ');
-    $('cB').disabled = rows < 2; $('cB').closest('label').classList.toggle('off', rows < 2);
-    const bays = Math.ceil(L / 2), lines = bays + 1, lifts = Math.ceil(H / 2), stds = lines * rows;
-    const joints = len => Math.max(0, Math.ceil(len / 6) - 1);          // joints in a run made of 6 m tubes
-    const ties = $('cT').checked ? Math.ceil(L / 4) * Math.ceil(H / 4) : 0;   // ties every 4 m each way
-    const q = {
-      foolad: 2 * rows * lines * lifts + 2 * lines + ties * rows,       // ledger to standard and transom to ledger at every lift, the two top guard rails, the tie tube to each row
-      swivel: 2 * Math.ceil(bays / 5) * lifts                            // facade braces on the outer face
-        + (rows === 2 && $('cB').checked ? 2 * Math.ceil(lines / 2) * lifts : 0),   // ledger braces across alternate pairs of standards
-      pin: stds * joints(H + 1),                                         // joints in the standards, which run 1 m above the top platform for the rails
-      sleeve: (rows * lifts + 2) * joints(L),                            // joints in the ledgers and in the two guard rails
-      base: stds,
-      h: 2 * ties,                                                       // girder couplers work in pairs
-    };
-    const SACK = new Set(['foolad', 'swivel', 'h']);
-    list = ITEMS.map(([k, n, c]) => [n, c, Math.ceil(q[k] * spare), SACK.has(k) ? Math.ceil(q[k] * spare / 20) : 0]).filter(r => r[2] > 0);
-    $('ct').tBodies[0].innerHTML = list.map(([n, c, v, g]) => `<tr><th>${n}<small>${c}</small></th><td>${fa(v)}${g ? `<small>${fa(g)} گونی</small>` : ''}</td></tr>`).join('');
-    $('cSum').textContent = fa(list.reduce((s, r) => s + r[2], 0)) + ' عدد';
-    const msg = `سلام، برای داربست به طول ${fa(L)} و ارتفاع ${fa(H)} متر استعلام قیمت دارم:\n` + list.map(([n, c, v, g]) => `• ${n} (${c}): ${fa(v)} عدد${g ? ` (${fa(g)} گونی)` : ''}`).join('\n');
-    $('cWa').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; $('cCopy').dataset.msg = msg;
-  };
-  $('cf').addEventListener('input', calc); $('cf').addEventListener('submit', e => e.preventDefault());
-  $('cCopy').onclick = e => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText($('cCopy').dataset.msg).then(() => { $('cCopy').textContent = 'کپی شد ✓'; setTimeout(() => $('cCopy').textContent = 'کپی فهرست', 1800); }); };
-  calc();
-})();
-</script>
+<script type="module" src="online-tools.js?v=1"></script>
 <div class="fab" aria-label="تماس سریع">
   <a href="https://wa.me/989056724097" target="_blank" rel="noopener" aria-label="پیام در واتس‌اپ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.6a7.4 7.4 0 1 1-3.8 13.8l-.3-.2-2.7.7.7-2.6-.2-.3A7.4 7.4 0 0 1 12 4.6Zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5H9Z"/></svg><span>واتس‌اپ</span></a>
   <a href="tel:+982156232898" aria-label="تماس با کارخانه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>تماس</span></a>
